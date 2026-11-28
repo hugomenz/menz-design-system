@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzPromptComposer, aiUiMessages } from '@hugomenz/ai-ui';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { storyLocale } from './locale';
@@ -6,6 +6,7 @@ const meta: Meta<MzPromptComposer> = {
   title: 'AI UI/Prompt composer',
   component: MzPromptComposer,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzPromptComposer] })],
   args: { busy: false, disabled: false, maxLength: 4000, submitted: fn(), cancelled: fn() },
   argTypes: {
     locale: {

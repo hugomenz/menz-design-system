@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzSources } from '@hugomenz/ai-ui';
 import { copy, storyLocale } from './locale';
 const meta: Meta<MzSources> = {
   title: 'AI UI/Source references',
   component: MzSources,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzSources] })],
   argTypes: {
     sources: {
       control: 'object',

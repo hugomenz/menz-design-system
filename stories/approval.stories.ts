@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzToolApproval } from '@hugomenz/ai-ui';
 import { fn } from 'storybook/test';
 import { copy, storyLocale } from './locale';
@@ -6,6 +6,7 @@ const meta: Meta<MzToolApproval> = {
   title: 'AI UI/Tool approval',
   component: MzToolApproval,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzToolApproval] })],
   args: {
     actionId: 'synthetic-ticket-42',
     state: 'pending',

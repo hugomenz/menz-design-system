@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzActivity } from '@hugomenz/ai-ui';
 import { fn } from 'storybook/test';
 import { storyLocale } from './locale';
@@ -6,6 +6,7 @@ const meta: Meta<MzActivity> = {
   title: 'AI UI/Response activity',
   component: MzActivity,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzActivity] })],
   args: { state: 'idle', retried: fn() },
   argTypes: {
     locale: {

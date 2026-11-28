@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzImageResult } from '@hugomenz/ai-ui';
 import { fn } from 'storybook/test';
 import { copy, storyLocale } from './locale';
@@ -6,6 +6,7 @@ const meta: Meta<MzImageResult> = {
   title: 'AI UI/Image result',
   component: MzImageResult,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzImageResult] })],
   args: { state: 'idle', src: './sample-art.svg', retried: fn() },
   argTypes: {
     state: { control: 'select', options: ['idle', 'generating', 'complete', 'error'] },

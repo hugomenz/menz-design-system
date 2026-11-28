@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzChatMessage } from '@hugomenz/ai-ui';
 import { copy, storyLocale } from './locale';
 const meta: Meta<MzChatMessage> = {
   title: 'AI UI/Chat message',
   component: MzChatMessage,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzChatMessage] })],
   argTypes: {
     message: {
       control: 'object',

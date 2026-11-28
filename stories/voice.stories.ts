@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 import { MzVoicePanel } from '@hugomenz/ai-ui';
 import { fn } from 'storybook/test';
 import { copy, storyLocale } from './locale';
@@ -6,6 +6,7 @@ const meta: Meta<MzVoicePanel> = {
   title: 'AI UI/Voice panel',
   component: MzVoicePanel,
   tags: ['autodocs'],
+  decorators: [moduleMetadata({ imports: [MzVoicePanel] })],
   args: { state: 'idle', started: fn(), stopped: fn() },
   argTypes: {
     locale: {
