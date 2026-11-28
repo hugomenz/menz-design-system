@@ -1,0 +1,7 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"], "allowSyntheticDefaultImports": true },
+  "files": [],
+  "include": ["./*.ts", "../stories/**/*.ts", "../docs/**/*.ts"],
+  "exclude": ["../**/*.spec.ts"]
+}

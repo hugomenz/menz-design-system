@@ -1,0 +1,59 @@
+@import '../projects/foundations/tokens.css';
+body {
+  background: var(--mz-bg);
+  color: var(--mz-text);
+  font-family: var(--mz-font);
+}
+.mz-story {
+  max-width: 900px;
+  margin: auto;
+  padding: 16px;
+  color: var(--mz-text);
+  background: var(--mz-bg);
+  border-radius: 16px;
+}
+.mz-story-header {
+  border-bottom: 1px solid var(--mz-line);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+}
+.mz-story-header p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mz-story-header small {
+  display: block;
+  color: var(--mz-muted);
+  line-height: 1.6;
+}
+.mz-story-header nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.mz-story a {
+  color: var(--mz-accent);
+}
+.mz-story pre {
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--mz-line);
+  border-radius: 8px;
+}
+.mz-story h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+.mz-story p,
+.mz-story li {
+  line-height: 1.65;
+}
+.mz-story button {
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  .mz-story {
+    padding: 8px;
+  }
+}

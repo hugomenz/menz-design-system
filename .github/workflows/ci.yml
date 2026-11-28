@@ -1,0 +1,29 @@
+name: Verify packages and studio
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run build:docs
+      - run: npm run typecheck:stories
+      - run: npm test
+      - run: npm run verify:consumer
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:storybook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-storybook-preview
+          path: dist/studio/browser
+          retention-days: 7
