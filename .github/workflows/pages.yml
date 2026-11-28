@@ -1,5 +1,7 @@
 name: Publish approved Pages build
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,10 +24,13 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm run build:packages
+      - run: npm run format:check
+      - run: npm run build:docs
+      - run: npm run typecheck:stories
       - run: npm test
-      - run: npx ng build studio --base-href /menz-design-system/
-      - run: node scripts/verify-site.mjs
+      - run: npm run verify:consumer
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:storybook
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

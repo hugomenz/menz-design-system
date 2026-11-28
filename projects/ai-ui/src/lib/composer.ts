@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
+import { AiUiLocale, aiUiMessages } from './i18n';
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { MzButton } from '@hugomenz/foundations';
 
 @Component({
@@ -7,10 +8,10 @@ import { MzButton } from '@hugomenz/foundations';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<form (submit)="submit($event)">
     <label
-      ><span>{{ label() }}</span
+      ><span>{{ label() ?? copy().message }}</span
       ><textarea
         rows="2"
-        [placeholder]="placeholder()"
+        [placeholder]="placeholder() ?? copy().placeholder"
         [value]="draft()"
         [disabled]="disabled() || busy()"
         [attr.maxlength]="maxLength()"
@@ -19,14 +20,14 @@ import { MzButton } from '@hugomenz/foundations';
       ></textarea>
     </label>
     <div class="footer">
-      <span>{{
-        busy() ? 'Generating a response' : 'Enter to send · Shift + Enter for a new line'
-      }}</span>
+      <span>{{ busy() ? copy().generating : copy().keyboard }}</span>
       @if (busy()) {
-        <button mzButton variant="secondary" type="button" (click)="cancelled.emit()">Stop</button>
+        <button mzButton variant="secondary" type="button" (click)="cancelled.emit()">
+          {{ copy().stop }}
+        </button>
       } @else {
         <button mzButton type="submit" [disabled]="disabled() || !draft().trim()">
-          Send message
+          {{ copy().send }}
         </button>
       }
     </div>
@@ -81,8 +82,10 @@ import { MzButton } from '@hugomenz/foundations';
   ],
 })
 export class MzPromptComposer {
-  readonly label = input('Your message');
-  readonly placeholder = input('Ask something…');
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
+  readonly label = input<string>();
+  readonly placeholder = input<string>();
   readonly busy = input(false);
   readonly disabled = input(false);
   readonly maxLength = input(4000);

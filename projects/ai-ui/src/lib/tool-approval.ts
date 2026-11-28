@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { AiUiLocale, aiUiMessages } from './i18n';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MzButton, MzBadge } from '@hugomenz/foundations';
 import { ApprovalState, ToolDecision } from './contracts';
 
@@ -6,26 +7,33 @@ import { ApprovalState, ToolDecision } from './contracts';
   selector: 'mz-tool-approval',
   imports: [MzButton, MzBadge],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<section aria-label="Tool approval">
+  template: `<section [attr.aria-label]="copy().approvalLabel">
     <header>
       <span class="glyph" aria-hidden="true">⌘</span>
       <div>
-        <h3>{{ title() }}</h3>
-        <p>{{ description() }}</p>
+        <h3>{{ title() ?? copy().review }}</h3>
+        <p>{{ description() ?? copy().reviewDescription }}</p>
       </div>
-      <mz-badge [tone]="state() === 'pending' ? 'warning' : 'neutral'">{{ state() }}</mz-badge>
+      <mz-badge [tone]="state() === 'pending' ? 'warning' : 'neutral'">{{
+        copy().approval[state()]
+      }}</mz-badge>
     </header>
     <pre>{{ payload() }}</pre>
-    <p class="note">{{ notice() }}</p>
+    <p class="note">{{ notice() ?? copy().notice }}</p>
     @if (state() === 'pending') {
       <div class="actions">
-        <button mzButton type="button" (click)="decide('approved')">Approve action</button
-        ><button mzButton variant="secondary" type="button" (click)="decide('rejected')">
-          Reject
+        <button mzButton type="button" (click)="decide('approved')">
+          {{ copy().approve }}</button><button
+          mzButton
+          variant="secondary"
+          type="button"
+          (click)="decide('rejected')"
+        >
+          {{ copy().reject }}
         </button>
       </div>
     } @else {
-      <p role="status">{{ state() === 'approved' ? 'Approval recorded.' : 'Action rejected.' }}</p>
+      <p role="status">{{ copy().approval[state()] }}</p>
     }
   </section>`,
   styles: [
@@ -77,14 +85,14 @@ import { ApprovalState, ToolDecision } from './contracts';
   ],
 })
 export class MzToolApproval {
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
   readonly actionId = input.required<string>();
   readonly state = input<ApprovalState>('pending');
-  readonly title = input('Review action');
-  readonly description = input('Check the request before allowing the next step.');
+  readonly title = input<string>();
+  readonly description = input<string>();
   readonly payload = input('{}');
-  readonly notice = input(
-    'Your application must authorize and execute this request on the server.',
-  );
+  readonly notice = input<string>();
   readonly decided = output<ToolDecision>();
   decide(decision: 'approved' | 'rejected') {
     if (this.state() === 'pending') this.decided.emit({ id: this.actionId(), decision });

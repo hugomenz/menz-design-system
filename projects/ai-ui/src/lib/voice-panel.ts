@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { AiUiLocale, aiUiMessages } from './i18n';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MzButton } from '@hugomenz/foundations';
 import { VoiceState } from './contracts';
 
@@ -6,23 +7,23 @@ import { VoiceState } from './contracts';
   selector: 'mz-voice-panel',
   imports: [MzButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<section aria-label="Voice input">
+  template: `<section [attr.aria-label]="copy().voiceLabel">
     <div class="wave" [class.listening]="state() === 'listening'" aria-hidden="true">
       @for (height of bars; track $index) {
         <i [style.height.px]="height" [style.animation-delay.ms]="$index * 40"></i>
       }
     </div>
-    <p role="status">{{ labels[state()] }}</p>
+    <p role="status">{{ copy().voice[state()] }}</p>
     @if (transcript()) {
       <blockquote>{{ transcript() }}</blockquote>
     }
     @if (state() === 'listening') {
       <button type="button" mzButton variant="secondary" (click)="stopped.emit()">
-        Stop listening
+        {{ copy().stopVoice }}
       </button>
     } @else {
       <button type="button" mzButton [disabled]="state() === 'processing'" (click)="started.emit()">
-        {{ startLabel() }}
+        {{ startLabel() ?? copy().startVoice }}
       </button>
     }
   </section>`,
@@ -73,9 +74,11 @@ import { VoiceState } from './contracts';
   ],
 })
 export class MzVoicePanel {
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
   readonly state = input<VoiceState>('idle');
   readonly transcript = input('');
-  readonly startLabel = input('Start voice input');
+  readonly startLabel = input<string>();
   readonly started = output<void>();
   readonly stopped = output<void>();
   readonly bars = [12, 22, 40, 28, 65, 42, 87, 56, 100, 67, 91, 50, 75, 32, 58, 24, 38, 18, 10];

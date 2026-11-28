@@ -18,7 +18,7 @@ import { Seo } from './seo';
           AI conversations, voice and human decisions.
         </p>
         <div class="hero-actions">
-          <a mzButton routerLink="/components">Explore the components</a
+          <a mzButton routerLink="/docs/en">Explore the documentation</a
           ><a mzButton variant="quiet" routerLink="/getting-started">Get started</a>
         </div>
         <div class="hero-facts">

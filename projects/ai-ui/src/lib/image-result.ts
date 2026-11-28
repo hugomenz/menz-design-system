@@ -1,3 +1,4 @@
+import { AiUiLocale, aiUiMessages } from './i18n';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,7 +20,7 @@ import { ImageState, safeImageUrl } from './contracts';
       @if (state() === 'complete' && safeSrc() && !loadFailed()) {
         <img
           [src]="safeSrc()"
-          [alt]="alt()"
+          [alt]="alt() ?? copy().imageAlt"
           width="640"
           height="400"
           loading="lazy"
@@ -31,12 +32,12 @@ import { ImageState, safeImageUrl } from './contracts';
           <p role="status">
             {{
               state() === 'generating'
-                ? 'Creating image…'
+                ? copy().creatingImage
                 : displayError()
-                  ? 'Image unavailable. Try again.'
+                  ? copy().imageError
                   : state() === 'complete'
-                    ? 'Image unavailable.'
-                    : 'Your next idea starts here.'
+                    ? copy().imageUnavailable
+                    : copy().imageIdle
             }}
           </p>
         </div>
@@ -44,7 +45,9 @@ import { ImageState, safeImageUrl } from './contracts';
     </div>
     <figcaption>{{ caption() }}</figcaption>
     @if (displayError()) {
-      <button type="button" mzButton variant="secondary" (click)="retry()">Retry image</button>
+      <button type="button" mzButton variant="secondary" (click)="retry()">
+        {{ copy().retryImage }}
+      </button>
     }
   </figure>`,
   styles: [
@@ -104,9 +107,11 @@ import { ImageState, safeImageUrl } from './contracts';
   ],
 })
 export class MzImageResult {
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
   readonly state = input<ImageState>('idle');
   readonly src = input('');
-  readonly alt = input('Generated image');
+  readonly alt = input<string>();
   readonly caption = input('');
   readonly retried = output<void>();
   readonly safeSrc = computed(() => safeImageUrl(this.src()));

@@ -1,26 +1,72 @@
 import { DOCUMENT, Location } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
+
+const navigationCopy = {
+  en: {
+    skip: 'Skip to content',
+    navigation: 'Main navigation',
+    docs: 'Documentation',
+    changes: 'Changelog',
+    journal: 'Journal (EN)',
+    dark: 'Switch to dark theme',
+    light: 'Switch to light theme',
+    byline: 'Independent Angular components by Hugo Martin.',
+    sources: 'Source & issues',
+    work: 'Work with Hugo',
+    about: 'About & privacy',
+  },
+  de: {
+    skip: 'Zum Inhalt',
+    navigation: 'Hauptnavigation',
+    docs: 'Dokumentation',
+    changes: 'Änderungsprotokoll',
+    journal: 'Journal (EN)',
+    dark: 'Dunkles Design wählen',
+    light: 'Helles Design wählen',
+    byline: 'Unabhängige Angular-Komponenten von Hugo Martin.',
+    sources: 'Quellcode & Issues',
+    work: 'Mit Hugo arbeiten',
+    about: 'Über uns & Datenschutz',
+  },
+  es: {
+    skip: 'Saltar al contenido',
+    navigation: 'Navegación principal',
+    docs: 'Documentación',
+    changes: 'Historial de cambios',
+    journal: 'Blog (EN)',
+    dark: 'Cambiar al tema oscuro',
+    light: 'Cambiar al tema claro',
+    byline: 'Componentes Angular independientes de Hugo Martin.',
+    sources: 'Código e incidencias',
+    work: 'Trabajar con Hugo',
+    about: 'Acerca de y privacidad',
+  },
+};
 
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<a class="skip" [href]="skipHref">Skip to content</a>
+  template: `<a class="skip" [href]="skipHref">{{ navCopy().skip }}</a>
     <header class="site-header">
       <a class="brand" routerLink="/" aria-label="Menz UI home"
         ><span class="mark" aria-hidden="true">m<span>:</span></span
         ><span>Menz UI<small>Angular design engineering</small></span></a
       >
-      <nav aria-label="Main navigation">
-        <a routerLink="/components" routerLinkActive="active">Components</a
-        ><a routerLink="/foundations" routerLinkActive="active">Foundations</a
-        ><a routerLink="/blog" routerLinkActive="active">Journal</a>
+      <nav [attr.aria-label]="navCopy().navigation">
+        <a [routerLink]="['/docs', locale()]" routerLinkActive="active">{{ navCopy().docs }}</a><a
+          [routerLink]="['/changelog', locale()]"
+          routerLinkActive="active"
+          >{{ navCopy().changes }}</a
+        ><a routerLink="/blog" routerLinkActive="active">{{ navCopy().journal }}</a>
       </nav>
       <button
         class="theme-button"
         type="button"
-        [attr.aria-label]="light() ? 'Switch to dark theme' : 'Switch to light theme'"
+        [attr.aria-label]="light() ? navCopy().dark : navCopy().light"
         (click)="toggleTheme()"
       >
         {{ light() ? '◐' : '◑' }}</button><a
@@ -36,14 +82,17 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
           ><span class="mark" aria-hidden="true">m<span>:</span></span
           >Menz UI</a
         >
-        <p>Independent Angular components by Hugo Martin.</p>
+        <p>{{ navCopy().byline }}</p>
         <p>Built and testable · Demo providers: Mocked adapter</p>
       </div>
       <nav aria-label="Footer">
-        <a routerLink="/getting-started">Get started</a
-        ><a href="https://github.com/hugomenz/menz-design-system">Source & issues</a
-        ><a href="https://www.hugomenz.de/en/angular-development/">Work with Hugo</a
-        ><a routerLink="/about">About & privacy</a>
+        <a [routerLink]="['/docs', locale()]">{{ navCopy().docs }} · EN / DE / ES</a
+        ><a
+          [href]="'storybook/?path=/story/documentation-guide--overview&globals=locale:' + locale()"
+          >Storybook</a
+        ><a href="https://github.com/hugomenz/menz-design-system">{{ navCopy().sources }}</a
+        ><a href="https://www.hugomenz.de/en/angular-development/">{{ navCopy().work }}</a
+        ><a routerLink="/about">{{ navCopy().about }}</a>
       </nav>
       <p class="footer-note">
         Make the complex feel considered.<br />Stuttgart, Germany · MIT licensed
@@ -54,6 +103,19 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 export class App {
   private readonly location = inject(Location);
   private readonly router = inject(Router);
+  private readonly currentRoute = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+  readonly locale = computed(
+    () =>
+      (this.currentRoute().match(/^\/(?:docs|changelog)\/(en|de|es)(?:\/|$)/)?.[1] ??
+        'en') as keyof typeof navigationCopy,
+  );
+  readonly navCopy = computed(() => navigationCopy[this.locale()]);
   get skipHref(): string {
     return this.location.prepareExternalUrl(this.router.url.split('#')[0] + '#main');
   }

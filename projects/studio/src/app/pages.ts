@@ -158,9 +158,14 @@ export class ComponentsPage {
       <h1>{{ doc.name }}</h1>
       <p class="lead">{{ doc.description }}</p>
       <code class="package-name">&#64;hugomenz/ai-ui</code>
+      <p><a class="text-link" routerLink="/docs/en">Storybook · English / Deutsch / Español</a></p>
       <h2>Usage</h2>
       <pre><code>{{doc.usage}}</code></pre>
       <h2>Public contract</h2>
+      <p>
+        All AI UI components accept <code>locale: 'en' | 'de' | 'es'</code> (default: English).
+        Explicit text inputs override translated defaults.
+      </p>
       <dl class="api-table">
         <dt>Selector</dt>
         <dd>

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { AiUiLocale, aiUiMessages } from './i18n';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MzButton } from '@hugomenz/foundations';
 import { RunState } from './contracts';
 
@@ -8,15 +9,15 @@ import { RunState } from './contracts';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div class="activity" [attr.data-state]="state()">
     <span role="status" aria-live="polite"
-      >{{ labels[state()] }}
+      >{{ copy().run[state()] }}
       @if (state() === 'streaming') {
         <span class="progress" aria-hidden="true"></span>
       }
     </span>
     @if (state() === 'error') {
-      <p>{{ error() }}</p>
+      <p>{{ error() ?? copy().responseError }}</p>
       <button mzButton variant="secondary" type="button" (click)="retried.emit()">
-        Retry response
+        {{ copy().retryResponse }}
       </button>
     }
   </div>`,
@@ -53,8 +54,10 @@ import { RunState } from './contracts';
   ],
 })
 export class MzActivity {
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
   readonly state = input<RunState>('idle');
-  readonly error = input('The response could not be completed.');
+  readonly error = input<string>();
   readonly retried = output<void>();
   readonly labels: Record<RunState, string> = {
     idle: 'Ready when you are',

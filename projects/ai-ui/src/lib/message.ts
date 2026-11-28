@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { AiUiLocale, aiUiMessages } from './i18n';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ChatMessage, SourceReference, safeHttpUrl } from './contracts';
 
 @Component({
@@ -7,7 +8,7 @@ import { ChatMessage, SourceReference, safeHttpUrl } from './contracts';
   template: `<article [attr.data-role]="message().role">
     <div class="identity">
       <span aria-hidden="true">{{ message().role === 'assistant' ? '✳' : 'H' }}</span><strong>{{
-        message().role === 'assistant' ? assistantName() : 'You'
+        message().role === 'assistant' ? (assistantName() ?? copy().assistant) : copy().you
       }}</strong>
     </div>
     <p>{{ message().text }}</p>
@@ -51,20 +52,22 @@ import { ChatMessage, SourceReference, safeHttpUrl } from './contracts';
   ],
 })
 export class MzChatMessage {
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
   readonly message = input.required<ChatMessage>();
-  readonly assistantName = input('Assistant');
+  readonly assistantName = input<string>();
 }
 
 @Component({
   selector: 'mz-sources',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `@if (sources().length) {
-    <nav aria-label="Response sources">
+    <nav [attr.aria-label]="copy().sources">
       @for (source of sources(); track source.url) {
         @if (safeUrl(source.url); as url) {
           <a [href]="url" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>
         } @else {
-          <span>{{ source.title }} (link unavailable)</span>
+          <span>{{ source.title }} ({{ copy().unavailableLink }})</span>
         }
       }
     </nav>
@@ -92,6 +95,8 @@ export class MzChatMessage {
   ],
 })
 export class MzSources {
+  readonly locale = input<AiUiLocale>('en');
+  readonly copy = computed(() => aiUiMessages(this.locale()));
   readonly sources = input<readonly SourceReference[]>([]);
   readonly safeUrl = safeHttpUrl;
 }

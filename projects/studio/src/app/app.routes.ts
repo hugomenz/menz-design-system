@@ -3,6 +3,20 @@ import { articles } from './articles';
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./home').then((m) => m.Home) },
+  { path: 'docs', pathMatch: 'full', redirectTo: 'docs/en' },
+  { path: 'changelog', pathMatch: 'full', redirectTo: 'changelog/en' },
+  ...['en', 'de', 'es'].flatMap((locale) => [
+    {
+      path: `docs/${locale}`,
+      data: { locale },
+      loadComponent: () => import('./documentation').then((m) => m.DocumentationPage),
+    },
+    {
+      path: `changelog/${locale}`,
+      data: { locale, changelog: true },
+      loadComponent: () => import('./documentation').then((m) => m.DocumentationPage),
+    },
+  ]),
   { path: 'components', loadComponent: () => import('./pages').then((m) => m.ComponentsPage) },
   ...['chat', 'composer', 'activity', 'tool-approval', 'voice', 'image', 'sources'].map((slug) => ({
     path: `components/${slug}`,
