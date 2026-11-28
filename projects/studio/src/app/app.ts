@@ -112,7 +112,7 @@ export class App {
       filter((event) => event instanceof NavigationEnd),
       map((event) => event.urlAfterRedirects),
     ),
-    { initialValue: this.router.url },
+    { initialValue: this.location.path() || this.router.url },
   );
   readonly locale = computed(
     () =>

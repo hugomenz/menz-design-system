@@ -14,6 +14,8 @@ for (const locale of ['en', 'de', 'es']) {
     for (const lang of ['en', 'de', 'es', 'x-default']) if (!html.includes(`hreflang="${lang}"`)) throw Error('Missing language alternate: ' + route);
     const expectedCanonical = `${site}${route ? route + '/' : ''}`;
     if (!html.includes(`href="${expectedCanonical}"`)) throw Error('Missing public canonical: ' + route);
+    const header = html.match(/<header\b[^>]*class="site-header"[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? '';
+    if (!header.includes(`/docs/${locale}`)) throw Error('Header language differs before hydration: ' + route);
   }
 }
 for (const route of paths) {

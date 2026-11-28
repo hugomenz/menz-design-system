@@ -2,6 +2,8 @@
 
 ## Direct website demos and Pages publication
 
+Post-deployment follow-up: the first public build exposed an English header/footer until hydration on localized direct links. Initialize the navigation locale from Angular Location before the first NavigationEnd event. Static validation now checks the prerendered header's documentation locale. The follow-up build passes with 314.12 kB initial raw / 87.86 kB estimated transfer excluding lazy chunks. PR #1's Linux verification (46167048671) and initial Pages deployment (46167290242) both passed, including 28 Storybook checks; the correction is delivered through a separate PR and the same CI/deployment gates.
+
 The entries below this section describe earlier checkpoints. The repository owner explicitly authorized GitHub Pages publication on 2026-11-28.
 
 - Home (`/`, `/de/`, `/es/`) and the three documentation routes embed the actual Angular demo directly. Four modes cover chat, approval, voice and image; all demo copy and component labels follow the page locale. Storybook remains supplementary and is not bundled into the landing page.

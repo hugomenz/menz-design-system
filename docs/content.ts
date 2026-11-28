@@ -40,6 +40,7 @@ export const docsCopy = {
     initial: 'Initial source implementation',
     updates: [
       'Interactive demos directly on the landing page and in documentation, with English, German and Spanish interfaces.',
+      'Navigation uses the requested language from the first HTML response, before JavaScript starts.',
       'Storybook explorer for foundations and all seven AI UI components.',
       'English, German and Spanish documentation, changelogs and component labels.',
       'Language input on all AI UI components, including accessible names and status messages.',
@@ -112,6 +113,7 @@ export const docsCopy = {
     initial: 'Erste Quellcode-Implementierung',
     updates: [
       'Interaktive Demos direkt auf der Startseite und in der Dokumentation, auf Deutsch, Englisch und Spanisch.',
+      'Die Navigation nutzt bereits in der ersten HTML-Antwort die gewählte Sprache, bevor JavaScript startet.',
       'Storybook für Foundations und alle sieben KI-UI-Komponenten.',
       'Dokumentation, Änderungsprotokolle und Komponententexte auf Englisch, Deutsch und Spanisch.',
       'Sprach-Input für alle KI-UI-Komponenten, einschließlich zugänglicher Namen und Statusmeldungen.',
@@ -184,6 +186,7 @@ export const docsCopy = {
     initial: 'Implementación inicial',
     updates: [
       'Demos interactivas dentro de la portada y la documentación, en español, alemán e inglés.',
+      'La navegación llega en el idioma elegido desde el primer HTML, antes de iniciar JavaScript.',
       'Storybook para los componentes base y los siete componentes de IA.',
       'Documentación, changelogs y textos de componentes en español, alemán e inglés.',
       'Input de idioma en todos los componentes de IA, incluidos nombres accesibles y mensajes de estado.',
