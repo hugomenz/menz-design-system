@@ -6,7 +6,11 @@ export const docsCopy = {
     title: 'Build AI interfaces with Angular.',
     eyebrow: 'Menz UI / Documentation',
     intro:
-      'Reusable components for conversations, voice, image results and human approval. Explore the real Angular packages in Storybook, change their state and inspect their public inputs and outputs.',
+      'Reusable Angular components for conversations, voice, image results and human approval. Try them on this page, then explore the API and individual states in Storybook.',
+    try: 'Try the demo',
+    playground: 'Try the components here',
+    demoNote:
+      'Switch between chat, approval, voice and image. Responses and actions are simulated; no account or API key is required.',
     open: 'Open Storybook',
     changes: 'Changelog',
     language: 'Documentation language',
@@ -28,12 +32,14 @@ export const docsCopy = {
       'Request permission before recording; support text input and cancellation.',
     ],
     releaseTitle: 'Version history',
-    unreleased: 'Unreleased',
+    unreleased: 'Website update · 2026-11-28',
     sourceVersion: '0.1.0 source baseline',
-    releaseNote: 'Source history only. No npm package or production release is claimed.',
+    releaseNote:
+      'Website and source history. Packages are not published to npm. All provider demos use simulated data.',
     added: 'Added',
     initial: 'Initial source implementation',
     updates: [
+      'Interactive demos directly on the landing page and in documentation, with English, German and Spanish interfaces.',
       'Storybook explorer for foundations and all seven AI UI components.',
       'English, German and Spanish documentation, changelogs and component labels.',
       'Language input on all AI UI components, including accessible names and status messages.',
@@ -72,7 +78,11 @@ export const docsCopy = {
     title: 'KI-Oberflächen mit Angular entwickeln.',
     eyebrow: 'Menz UI / Dokumentation',
     intro:
-      'Wiederverwendbare Komponenten für Gespräche, Sprache, Bilder und menschliche Freigaben. Erkunde die echten Angular-Pakete in Storybook, ändere ihre Zustände und prüfe öffentliche Inputs und Outputs.',
+      'Wiederverwendbare Angular-Komponenten für Gespräche, Sprache, Bilder und menschliche Freigaben. Probiere sie direkt hier aus und erkunde danach API und einzelne Zustände in Storybook.',
+    try: 'Demo ausprobieren',
+    playground: 'Komponenten direkt ausprobieren',
+    demoNote:
+      'Wechsle zwischen Chat, Freigabe, Sprache und Bild. Antworten und Aktionen sind simuliert; kein Konto oder API-Schlüssel ist erforderlich.',
     open: 'Storybook öffnen',
     changes: 'Änderungsprotokoll',
     language: 'Sprache der Dokumentation',
@@ -94,12 +104,14 @@ export const docsCopy = {
       'Hole vor Aufnahmen eine Erlaubnis ein; ermögliche Texteingabe und Abbruch.',
     ],
     releaseTitle: 'Versionsverlauf',
-    unreleased: 'Noch nicht veröffentlicht',
+    unreleased: 'Website-Update · 2026-11-28',
     sourceVersion: '0.1.0 Quellcode-Basis',
-    releaseNote: 'Nur Quellcode-Historie. Keine Veröffentlichung auf npm oder produktive Freigabe.',
+    releaseNote:
+      'Website- und Quellcode-Historie. Pakete sind nicht auf npm veröffentlicht. Alle Anbieter-Demos nutzen simulierte Daten.',
     added: 'Hinzugefügt',
     initial: 'Erste Quellcode-Implementierung',
     updates: [
+      'Interaktive Demos direkt auf der Startseite und in der Dokumentation, auf Deutsch, Englisch und Spanisch.',
       'Storybook für Foundations und alle sieben KI-UI-Komponenten.',
       'Dokumentation, Änderungsprotokolle und Komponententexte auf Englisch, Deutsch und Spanisch.',
       'Sprach-Input für alle KI-UI-Komponenten, einschließlich zugänglicher Namen und Statusmeldungen.',
@@ -138,7 +150,11 @@ export const docsCopy = {
     title: 'Crea interfaces de IA con Angular.',
     eyebrow: 'Menz UI / Documentación',
     intro:
-      'Componentes reutilizables para conversaciones, voz, imágenes y aprobación humana. Explora los paquetes Angular reales en Storybook, cambia sus estados e inspecciona sus inputs y outputs públicos.',
+      'Componentes Angular reutilizables para conversaciones, voz, imágenes y aprobación humana. Pruébalos en esta página y consulta después la API y los estados individuales en Storybook.',
+    try: 'Probar la demo',
+    playground: 'Prueba los componentes aquí',
+    demoNote:
+      'Alterna entre chat, aprobación, voz e imagen. Las respuestas y acciones son simuladas; no necesitas cuenta ni clave de API.',
     open: 'Abrir Storybook',
     changes: 'Historial de cambios',
     language: 'Idioma de la documentación',
@@ -160,13 +176,14 @@ export const docsCopy = {
       'Pide permiso antes de grabar; permite texto y cancelación.',
     ],
     releaseTitle: 'Historial de versiones',
-    unreleased: 'Sin publicar',
+    unreleased: 'Actualización web · 2026-11-28',
     sourceVersion: '0.1.0 base de código',
     releaseNote:
-      'Historial del código. No implica una publicación en npm ni una versión en producción.',
+      'Historial de la web y del código. Los paquetes no están publicados en npm. Todas las demos de proveedores usan datos simulados.',
     added: 'Añadido',
     initial: 'Implementación inicial',
     updates: [
+      'Demos interactivas dentro de la portada y la documentación, en español, alemán e inglés.',
       'Storybook para los componentes base y los siete componentes de IA.',
       'Documentación, changelogs y textos de componentes en español, alemán e inglés.',
       'Input de idioma en todos los componentes de IA, incluidos nombres accesibles y mensajes de estado.',
@@ -212,6 +229,6 @@ export const componentStories = [
   'source-references--safe-and-unsupported',
 ];
 export const installCode =
-  'git clone https://github.com/hugomenz/menz-design-system.git\ncd menz-design-system\n# Until the source PR is merged:\ngit checkout codex/G-009-angular-platform\nnpm ci\nnpm run build:packages\nnpm run pack:packages\n# In your Angular 21.2 app:\nnpm install /path/to/hugomenz-foundations-0.1.0.tgz /path/to/hugomenz-ai-ui-0.1.0.tgz';
+  'git clone https://github.com/hugomenz/menz-design-system.git\ncd menz-design-system\nnpm ci\nnpm run build:packages\nnpm run pack:packages\n# In your Angular 21.2 app:\nnpm install /path/to/hugomenz-foundations-0.1.0.tgz /path/to/hugomenz-ai-ui-0.1.0.tgz';
 export const usageCode =
   'import { MzPromptComposer } from \'@hugomenz/ai-ui\';\n// Add MzPromptComposer to your standalone imports.\n// Global CSS: @import \'@hugomenz/foundations/tokens.css\';\n\n<mz-prompt-composer\n  locale="es"\n  [busy]="busy()"\n  (submitted)="send($event)"\n  (cancelled)="abort()"\n/>';

@@ -12,10 +12,11 @@ import {
   usageCode,
 } from '../../../../docs/content';
 import { Seo } from './seo';
+import { Demo } from './demo';
 
 @Component({
   selector: 'studio-documentation',
-  imports: [RouterLink, MzButton, MzBadge],
+  imports: [RouterLink, MzButton, MzBadge, Demo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<article class="documentation">
     <nav class="doc-languages" [attr.aria-label]="c().language">
@@ -34,7 +35,10 @@ import { Seo } from './seo';
       <h1>{{ changelog() ? c().releaseTitle : c().title }}</h1>
       <p class="lead">{{ changelog() ? c().releaseNote : c().intro }}</p>
       <div class="button-row">
-        <a mzButton [href]="storybook()">{{ c().open }} ↗</a
+        @if (!changelog()) {
+          <a mzButton [routerLink]="['/docs', locale()]" fragment="demo">{{ c().try }} ↓</a>
+        }
+        <a mzButton variant="secondary" [href]="storybook()">{{ c().open }} ↗</a
         ><a
           mzButton
           variant="secondary"
@@ -64,6 +68,11 @@ import { Seo } from './seo';
         </ul>
       </section>
     } @else {
+      <section id="demo" tabindex="-1">
+        <h2>{{ c().playground }}</h2>
+        <p>{{ c().demoNote }}</p>
+        <div class="embedded-demo"><studio-demo [locale]="locale()" /></div>
+      </section>
       <section>
         <h2>{{ c().catalogue }}</h2>
         <div class="doc-cards">
@@ -187,6 +196,10 @@ import { Seo } from './seo';
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
+      }
+      .embedded-demo {
+        max-width: 780px;
+        margin: 24px auto 0;
       }
       .doc-cards a {
         padding: 24px;

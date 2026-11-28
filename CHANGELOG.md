@@ -1,11 +1,14 @@
 # Changelog
 
-This is source history, not an npm publication or production release record.
+This records website and source changes. The Angular packages have not been published to npm.
 Localized versions are available at `/changelog/en/`, `/changelog/de/` and `/changelog/es/` and in Storybook's Documentation / Guide / Changelog story. Translations share `docs/content.ts`.
 
-## Unreleased
+## Website update — 2026-11-28
 
 ### Added
+- Real Angular demos inside the landing page and documentation, with a direct demo CTA and supplementary Storybook links.
+- Landing pages and demo scenarios in English, German and Spanish, with reciprocal language links and public canonicals.
+- Build checks for embedded rendered content and accidental localhost links before Pages publication.
 - Storybook 10.6.9 with real Angular stories for both libraries, including failure, cancellation, permission and approval states.
 - English, German and Spanish documentation hubs and changelogs, with language-preserving Storybook links.
 - A `locale` input on all AI UI components, covering visible text, status announcements and accessible names. The default remains English; explicit text inputs override defaults.

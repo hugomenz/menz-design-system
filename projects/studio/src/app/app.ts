@@ -8,6 +8,7 @@ const navigationCopy = {
   en: {
     skip: 'Skip to content',
     navigation: 'Main navigation',
+    demo: 'Demo',
     docs: 'Documentation',
     changes: 'Changelog',
     journal: 'Journal (EN)',
@@ -21,6 +22,7 @@ const navigationCopy = {
   de: {
     skip: 'Zum Inhalt',
     navigation: 'Hauptnavigation',
+    demo: 'Demo',
     docs: 'Dokumentation',
     changes: 'Änderungsprotokoll',
     journal: 'Journal (EN)',
@@ -34,6 +36,7 @@ const navigationCopy = {
   es: {
     skip: 'Saltar al contenido',
     navigation: 'Navegación principal',
+    demo: 'Demo',
     docs: 'Documentación',
     changes: 'Historial de cambios',
     journal: 'Blog (EN)',
@@ -52,11 +55,12 @@ const navigationCopy = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<a class="skip" [href]="skipHref">{{ navCopy().skip }}</a>
     <header class="site-header">
-      <a class="brand" routerLink="/" aria-label="Menz UI home"
+      <a class="brand" [routerLink]="homePath()" aria-label="Menz UI home"
         ><span class="mark" aria-hidden="true">m<span>:</span></span
         ><span>Menz UI<small>Angular design engineering</small></span></a
       >
       <nav [attr.aria-label]="navCopy().navigation">
+        <a [routerLink]="homePath()" fragment="demo">{{ navCopy().demo }}</a>
         <a [routerLink]="['/docs', locale()]" routerLinkActive="active">{{ navCopy().docs }}</a><a
           [routerLink]="['/changelog', locale()]"
           routerLinkActive="active"
@@ -78,7 +82,7 @@ const navigationCopy = {
     <main id="main" tabindex="-1"><router-outlet /></main>
     <footer class="site-footer">
       <div>
-        <a class="brand" routerLink="/"
+        <a class="brand" [routerLink]="homePath()"
           ><span class="mark" aria-hidden="true">m<span>:</span></span
           >Menz UI</a
         >
@@ -91,7 +95,7 @@ const navigationCopy = {
           [href]="'storybook/?path=/story/documentation-guide--overview&globals=locale:' + locale()"
           >Storybook</a
         ><a href="https://github.com/hugomenz/menz-design-system">{{ navCopy().sources }}</a
-        ><a href="https://www.hugomenz.de/en/angular-development/">{{ navCopy().work }}</a
+        ><a href="https://www.hugomenz.de/">{{ navCopy().work }}</a
         ><a routerLink="/about">{{ navCopy().about }}</a>
       </nav>
       <p class="footer-note">
@@ -112,9 +116,11 @@ export class App {
   );
   readonly locale = computed(
     () =>
-      (this.currentRoute().match(/^\/(?:docs|changelog)\/(en|de|es)(?:\/|$)/)?.[1] ??
+      (this.currentRoute().match(/^\/(?:docs|changelog)\/(en|de|es)(?:[/?#]|$)/)?.[1] ??
+        this.currentRoute().match(/^\/(de|es)(?:[/?#]|$)/)?.[1] ??
         'en') as keyof typeof navigationCopy,
   );
+  readonly homePath = computed(() => (this.locale() === 'en' ? '/' : '/' + this.locale()));
   readonly navCopy = computed(() => navigationCopy[this.locale()]);
   get skipHref(): string {
     return this.location.prepareExternalUrl(this.router.url.split('#')[0] + '#main');

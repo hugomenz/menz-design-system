@@ -3,6 +3,11 @@ import { articles } from './articles';
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./home').then((m) => m.Home) },
+  ...['de', 'es'].map((locale) => ({
+    path: locale,
+    data: { locale },
+    loadComponent: () => import('./home').then((m) => m.Home),
+  })),
   { path: 'docs', pathMatch: 'full', redirectTo: 'docs/en' },
   { path: 'changelog', pathMatch: 'full', redirectTo: 'changelog/en' },
   ...['en', 'de', 'es'].flatMap((locale) => [

@@ -2,6 +2,8 @@
 
 Independent Angular Design Systems and AI UI components by Hugo Martin. Original public code, not an employer library or a provider SDK.
 
+**Try the website:** [English](https://hugomenz.github.io/menz-design-system/), [Deutsch](https://hugomenz.github.io/menz-design-system/de/), [Español](https://hugomenz.github.io/menz-design-system/es/). Chat, approval, voice and image demos render directly in the landing page and documentation; no Storybook navigation or account is needed. Data and provider responses are simulated.
+
 ## Packages
 
 | Package | Public surface | Status |
@@ -33,7 +35,7 @@ The studio imports the built package APIs. Build packages before starting develo
 
 ## Documentation and Storybook
 
-Start with `/docs/en/`, `/docs/de/` or `/docs/es/`. The language switch preserves the documentation/changelog section, and links into `/storybook/` retain the language through `globals=locale:de` (or `en` / `es`). All seven AI UI components accept `locale`; translated labels include status announcements and accessible names. Explicit text inputs override translated defaults. Existing English defaults and typed events are preserved.
+Start with the landing page (`/`, `/de/`, `/es/`) or `/docs/en/`, `/docs/de/`, `/docs/es/`. Each includes the same real, interactive Angular demo with localized conversation, approval, voice and image scenarios. The primary CTA stays inside the page. The language switch preserves the current section, and supplementary links into `/storybook/` retain the language through `globals=locale:de` (or `en` / `es`). All seven AI UI components accept `locale`; translated labels include status announcements and accessible names. Explicit text inputs override translated defaults. Existing English defaults and typed events are preserved.
 
 `npm run storybook` starts the Angular explorer on port 6006. It consumes the built packages, not copied component implementations. Stories cover error, retry, cancellation, denied permission and approval states. Controls edit public inputs; Actions expose emitted intent. The composer Ready story includes an interaction check. Storybook's own editor controls remain English; project documentation, changelog and component examples support three languages. The existing journal remains explicitly English.
 
@@ -49,7 +51,7 @@ Add an article in `projects/studio/src/app/articles.ts` with a unique slug, publ
 
 ## Deployment
 
-PR CI builds both libraries, Studio and Storybook, checks story types, runs behavior tests, validates localized metadata and verifies an independent tarball consumer. Chromium then renders every story, executes its play function where present and fails on accessibility-addon violations. This is a targeted automated check, not a full accessibility audit. CI uploads a downloadable preview artifact. The Pages workflow repeats these gates and deploys the combined build from `main` after the approved merge, or by manual dispatch on `main`, using `/menz-design-system/` as the base URL. It never publishes from feature branches. Merge/publication and initial Pages environment setup require approval; protections must remain intact. No npm publishing workflow is configured.
+PR CI builds both libraries, Studio and Storybook, checks story types, runs behavior tests, validates localized metadata and verifies an independent tarball consumer. Chromium then renders every story, executes its play function where present and fails on accessibility-addon violations. This is a targeted automated check, not a full accessibility audit. CI uploads a downloadable preview artifact. The Pages workflow repeats these gates and deploys the combined build from `main` after merge, or by manual dispatch on `main`, using `/menz-design-system/` as the base URL. It never publishes from feature branches. The repository owner authorized initial Pages setup and publication on 2026-11-28. Keep protections intact; review future production changes before merge. No npm publishing workflow is configured.
 
 The development dependency override pins `webpack-dev-middleware` to 7.4.6, the patched 7.x version listed by GHSA-g84c-rxfj-3j2c. The deployed output is static and contains no development server. Do not expose a development server publicly.
 

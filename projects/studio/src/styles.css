@@ -99,8 +99,37 @@ main:focus {
   grid-template-columns: 1.05fr 1fr;
   gap: 3.5rem;
   align-items: center;
-  padding: 7rem 0 5.5rem;
-  min-height: 760px;
+  padding: 3rem 0 5rem;
+  min-height: 640px;
+}
+.home-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1.5rem;
+}
+.home-languages a {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--mz-line);
+  border-radius: 24px;
+  font-size: 0.8rem;
+  color: var(--mz-muted);
+  text-decoration: none;
+}
+.home-languages a[aria-current='page'] {
+  color: var(--mz-on-accent);
+  background: var(--mz-accent);
+  border-color: var(--mz-accent);
+}
+.demo-heading {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+.demo-heading span {
+  color: var(--mz-accent);
 }
 .hero-copy {
   position: relative;

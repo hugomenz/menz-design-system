@@ -1,5 +1,17 @@
 # Verification — 2026-11-28
 
+## Direct website demos and Pages publication
+
+The entries below this section describe earlier checkpoints. The repository owner explicitly authorized GitHub Pages publication on 2026-11-28.
+
+- Home (`/`, `/de/`, `/es/`) and the three documentation routes embed the actual Angular demo directly. Four modes cover chat, approval, voice and image; all demo copy and component labels follow the page locale. Storybook remains supplementary and is not bundled into the landing page.
+- Combined Studio/Storybook build passes: 24 canonical routes, 26 prerendered entries including redirects, six embedded-demo pages and 28 stories. Build validation rejects localhost href/src values and checks localized rendered demos and language alternates. Initial bundle is 314.09 kB raw, estimated transfer 87.85 kB excluding lazy chunks; not a Core Web Vitals measurement.
+- Local format and story type checks, all 23 library tests and independent tarball-consumer compilation pass. Angular needed execution outside the Windows sandbox because esbuild could not read ancestor directories under isolation.
+- The Windows Storybook test-runner fails before executing tests because its generated testMatch mixes path separators; duplicate-package haste-map warnings are also present. This is not a passing local Storybook run. Linux CI must run all 28 story/interaction/accessibility checks before merge, and the Pages workflow repeats them before deployment.
+- Browser checks at measured 1184 px and in a measured 390 × 844 same-origin frame covered all nine localized home/docs/changelog routes: correct language, heading, canonical, four alternates and no horizontal overflow. Frames are temporary ignored build output, not source or a CI artifact. This checks responsive layout, not physical mobile hardware.
+- Spanish home: primary CTA stays on the page, header language survives the hash, chat stop and error/retry complete, reject/reset/approve update their states, voice listen/stop/transcription and permission denial render, image render/error/retry loads the local SVG. Mobile keyboard Enter submits and completes. No model, microphone or external write is connected. No errors observed in the main browser tab during these checks.
+- Public publication status, final SHA and Actions receipts are recorded on PR #1 after deployment. Packages remain unpublished on npm.
+
 Built with Node 22.19.0, Angular 21.2.26 and Angular CLI/build 21.2.31 (locked dependencies).
 
 - Both Angular libraries compile in partial compilation mode.

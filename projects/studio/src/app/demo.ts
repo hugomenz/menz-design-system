@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { MzBadge, MzButton } from '@hugomenz/foundations';
 import {
+  AiUiLocale,
   ApprovalState,
   ChatMessage,
   ImageState,
@@ -24,6 +25,7 @@ import {
   VoiceState,
   reduceRun,
 } from '@hugomenz/ai-ui';
+import { demoCopy } from './demo-copy';
 
 @Component({
   selector: 'studio-demo',
@@ -39,17 +41,17 @@ import {
     MzVoicePanel,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<section class="demo-shell" aria-label="Interactive AI component demo">
+  template: `<section class="demo-shell" [attr.aria-label]="c().label">
     <header class="demo-top">
       <div>
-        <span class="demo-symbol" aria-hidden="true">✳</span><strong>Workspace assistant</strong>
+        <span class="demo-symbol" aria-hidden="true">✳</span><strong>{{ c().assistant }}</strong>
       </div>
       <mz-badge>Mocked adapter</mz-badge>
     </header>
-    <nav class="demo-switch" aria-label="Demo type">
-      @for (item of modes; track item.id) {
-        <button [attr.aria-pressed]="mode() === item.id" (click)="mode.set(item.id)">
-          {{ item.label }}
+    <nav class="demo-switch" [attr.aria-label]="c().type">
+      @for (item of modes; track item; let i = $index) {
+        <button [attr.aria-pressed]="mode() === item" (click)="mode.set(item)">
+          {{ c().modes[i] }}
         </button>
       }
     </nav>
@@ -57,69 +59,87 @@ import {
       @switch (mode()) {
         @case ('chat') {
           <div class="conversation">
-            @for (message of messages(); track message.id) {
-              <mz-chat-message [message]="message" />
+            @for (message of visibleMessages(); track message.id) {
+              <mz-chat-message [locale]="locale()" [message]="message" />
             }
             @if (run().text) {
-              <mz-chat-message [message]="response()" />
+              <mz-chat-message [locale]="locale()" [message]="response()" />
             }
           </div>
           <mz-activity
+            [locale]="locale()"
             [state]="run().state"
             [error]="run().error || ''"
             (retried)="send(lastPrompt)"
           />
           @if (run().state === 'complete') {
-            <mz-sources [sources]="sources" />
+            <mz-sources [locale]="locale()" [sources]="sources()" />
           }
           <mz-prompt-composer
+            [locale]="locale()"
             [busy]="run().state === 'streaming'"
-            placeholder="How do I design a reliable AI interface?"
+            [placeholder]="c().placeholder"
             (submitted)="send($event)"
             (cancelled)="stop()"
           />
           <div class="demo-foot">
-            <button (click)="send('Show me a component contract')">Try a prompt</button
-            ><button (click)="fail()">Simulate failure</button>
+            <button (click)="send(c().prompt)">{{ c().try }}</button><button (click)="fail()">
+              {{ c().fail }}
+            </button>
           </div>
         }
         @case ('tools') {
           <mz-tool-approval
+            [locale]="locale()"
             actionId="demo-42"
-            title="Update a support ticket"
-            description="The agent proposes a change. You decide what happens next."
+            [title]="c().toolTitle"
+            [description]="c().toolDescription"
             [payload]="toolPayload"
             [state]="approval()"
-            notice="Synthetic request. Approval changes local UI only. No ticket is updated."
+            [notice]="c().toolNotice"
             (decided)="decide($event)"
-          /><button class="text-button" (click)="approval.set('pending')">Reset approval</button>
+          /><button class="text-button" (click)="approval.set('pending')">
+            {{ c().resetApproval }}
+          </button>
         }
         @case ('voice') {
           <mz-voice-panel
+            [locale]="locale()"
             [state]="voice()"
             [transcript]="transcript()"
-            startLabel="Run voice demo"
+            [startLabel]="c().startVoice"
             (started)="startVoice()"
             (stopped)="finishVoice()"
           />
-          <p class="demo-notice">Simulated audio states. This demo never opens your microphone.</p>
+          <p class="demo-notice">{{ c().voiceNotice }}</p>
           <div class="scenario-actions">
-            <button mzButton variant="quiet" (click)="denyVoice()">Show permission denied</button
-            ><button mzButton variant="quiet" (click)="resetVoice()">Reset</button>
+            <button mzButton variant="quiet" (click)="denyVoice()">{{ c().denied }}</button><button
+              mzButton
+              variant="quiet"
+              (click)="resetVoice()"
+            >
+              {{ c().reset }}
+            </button>
           </div>
         }
         @case ('images') {
           <mz-image-result
+            [locale]="locale()"
             [state]="imageState()"
             src="./sample-art.svg"
-            alt="Abstract lime and lilac geometric illustration"
-            caption="Local SVG illustration. No image model is connected."
+            [alt]="c().imageAlt"
+            [caption]="c().imageCaption"
             (retried)="generateImage()"
           />
           <div class="scenario-actions">
             <button mzButton (click)="generateImage()" [disabled]="imageState() === 'generating'">
-              Run image demo</button
-            ><button mzButton variant="quiet" (click)="imageFailure()">Simulate failure</button>
+              {{ c().startImage }}</button><button
+              mzButton
+              variant="quiet"
+              (click)="imageFailure()"
+            >
+              {{ c().fail }}
+            </button>
           </div>
         }
       }
@@ -228,20 +248,16 @@ import {
   ],
 })
 export class Demo {
-  readonly modes = [
-    { id: 'chat', label: 'Conversation' },
-    { id: 'tools', label: 'Tool approval' },
-    { id: 'voice', label: 'Voice' },
-    { id: 'images', label: 'Image' },
-  ];
+  readonly locale = input<AiUiLocale>('en');
+  readonly c = computed(() => demoCopy[this.locale()]);
+  readonly modes = ['chat', 'tools', 'voice', 'images'];
   readonly mode = signal('chat');
-  readonly messages = signal<ChatMessage[]>([
-    {
-      id: 'hello',
-      role: 'assistant',
-      text: 'Good interfaces make uncertainty visible. Try a prompt, interrupt a response, or explore a different state.',
-    },
-  ]);
+  readonly messages = signal<ChatMessage[]>([]);
+  readonly visibleMessages = computed<ChatMessage[]>(() =>
+    this.messages().length
+      ? this.messages()
+      : [{ id: 'hello', role: 'assistant', text: this.c().hello }],
+  );
   readonly run = signal<RunSnapshot>({ state: 'idle', text: '' });
   readonly response = computed<ChatMessage>(() => ({
     id: 'response',
@@ -252,9 +268,9 @@ export class Demo {
   readonly voice = signal<VoiceState>('idle');
   readonly transcript = signal('');
   readonly imageState = signal<ImageState>('idle');
-  readonly sources = [
-    { title: 'Angular component inputs', url: 'https://angular.dev/guide/components/inputs' },
-  ];
+  readonly sources = computed(() => [
+    { title: this.c().source, url: 'https://angular.dev/guide/components/inputs' },
+  ]);
   readonly toolPayload = JSON.stringify(
     {
       tool: 'tickets.update',
@@ -265,7 +281,10 @@ export class Demo {
     null,
     2,
   );
-  lastPrompt = 'Show me a component contract';
+  private previousPrompt = '';
+  get lastPrompt() {
+    return this.previousPrompt || this.c().prompt;
+  }
   private chatTimer: ReturnType<typeof setInterval> | undefined;
   private voiceTimer: ReturnType<typeof setTimeout> | undefined;
   private imageTimer: ReturnType<typeof setTimeout> | undefined;
@@ -278,13 +297,10 @@ export class Demo {
   }
   send(prompt: string) {
     clearInterval(this.chatTimer);
-    this.lastPrompt = prompt;
+    this.previousPrompt = prompt;
     this.messages.set([{ id: 'prompt', role: 'user', text: prompt }]);
     this.run.set(reduceRun(this.run(), { type: 'start' }));
-    const words =
-      'Start with explicit states: idle, generating, complete, cancelled and error. Keep the transport in your application, give people a stop control, and require server-side approval before any consequential action. These components expose typed inputs and events so you own that boundary.'.split(
-        ' ',
-      );
+    const words = this.c().answer.split(' ');
     let i = 0;
     this.chatTimer = setInterval(() => {
       if (i < words.length)
@@ -304,7 +320,7 @@ export class Demo {
     this.run.set(
       reduceRun(
         { state: 'streaming', text: this.run().text },
-        { type: 'fail', message: 'Demo provider timed out. Your prompt is retained for retry.' },
+        { type: 'fail', message: this.c().error },
       ),
     );
   }
@@ -319,7 +335,7 @@ export class Demo {
   finishVoice() {
     this.voice.set('processing');
     this.voiceTimer = setTimeout(() => {
-      this.transcript.set('Create a draft ticket and ask me before saving it.');
+      this.transcript.set(this.c().transcript);
       this.voice.set('complete');
     }, 650);
   }

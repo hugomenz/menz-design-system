@@ -14,7 +14,14 @@ export class Seo {
         const alternate = this.doc.createElement('link');
         alternate.rel = 'alternate';
         alternate.hreflang = lang;
-        alternate.href = `https://hugomenz.github.io/menz-design-system/${translatedSection}/${lang === 'x-default' ? 'en' : lang}/`;
+        const language = lang === 'x-default' ? 'en' : lang;
+        const translatedPath =
+          translatedSection === 'home'
+            ? language === 'en'
+              ? ''
+              : language + '/'
+            : `${translatedSection}/${language}/`;
+        alternate.href = `https://hugomenz.github.io/menz-design-system/${translatedPath}`;
         this.doc.head.appendChild(alternate);
       }
     }

@@ -508,8 +508,8 @@ export class StartPage {
     <h2>Work together</h2>
     <p>
       For Angular, component-library and Design Systems enquiries, visit
-      <a href="https://www.hugomenz.de/en/angular-development/">my professional website</a>. Scope
-      and availability are agreed for each engagement.
+      <a href="https://www.hugomenz.de/">my professional website</a>. Scope and availability are
+      agreed for each engagement.
     </p>
     <h2>License & feedback</h2>
     <p>
