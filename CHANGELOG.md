@@ -9,6 +9,7 @@ Localized versions are available at `/changelog/en/`, `/changelog/de/` and `/cha
 - Real Angular demos inside the landing page and documentation, with a direct demo CTA and supplementary Storybook links.
 - Landing pages and demo scenarios in English, German and Spanish, with reciprocal language links and public canonicals.
 - Build checks for embedded rendered content and accidental localhost links before Pages publication.
+- The header and footer use the requested route language in prerendered HTML, before browser hydration.
 - Storybook 10.6.9 with real Angular stories for both libraries, including failure, cancellation, permission and approval states.
 - English, German and Spanish documentation hubs and changelogs, with language-preserving Storybook links.
 - A `locale` input on all AI UI components, covering visible text, status announcements and accessible names. The default remains English; explicit text inputs override defaults.
