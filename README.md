@@ -51,11 +51,13 @@ Add an article in `projects/studio/src/app/articles.ts` with a unique slug, publ
 
 ## Deployment
 
-The Pages workflow builds, tests and publishes from `main` after merge, or by manual dispatch on `main`. It serves the combined Studio and Storybook build at `/menz-design-system/`.
+CI builds both libraries, Studio and Storybook, checks story types, runs behavior tests, validates localized metadata and verifies an independent tarball consumer. Chromium renders every story, executes its play function where present and fails on accessibility-addon violations. These automated checks cover the tested states of the stories.
+
+The Pages workflow repeats these gates and publishes the combined build at `/menz-design-system/` after merge to `main` or manual dispatch on `main`. The repository owner authorized initial Pages setup and publication on 2026-11-28. Keep protections intact and review future production changes before merge. No npm publishing workflow is configured.
 
 ### Pull request previews
 
-Add **`deploy-preview`** to a PR targeting `main` to run CI and publish the verified Studio and Storybook artifact. Each PR gets its own public Workers address, such as `menz-design-system-preview-pr-123.<account>.workers.dev/menz-design-system/`. GitHub Actions posts the link and commit in one PR comment. Each push cancels an outdated build and refreshes the same preview. Remove the label or close the PR to delete its Worker and update the comment. PRs without the label skip the build.
+Add **`deploy-preview`** to a PR targeting `main` to run CI. A successful build publishes Studio and Storybook to a public Workers address for that PR, such as `menz-design-system-preview-pr-123.<account>.workers.dev/menz-design-system/`, and posts the URL and commit in one PR comment. Each push cancels any previous build still running. Once the new build passes, it refreshes the same URL and comment. Remove the label or close the PR to delete its Worker and update the comment. PRs without the label skip the build.
 
 A maintainer applies the label. Fork builds follow GitHub's normal workflow approval settings. The build uses a read-only token. The publishing workflow runs from `main`, checks the current PR, and serves the build as static files. Preview responses include a `noindex` header.
 
