@@ -44,20 +44,37 @@ function openIndex(route) {
   }).window;
 }
 
+function verifyPage(document, route) {
+  assert.equal(document.querySelectorAll('main h1').length, 1, route + ' primary heading');
+  assert.equal(
+    document.querySelector('link[rel="canonical"]')?.href,
+    routeUrl(route),
+    route + ' canonical',
+  );
+  assert.ok(document.querySelector('meta[name="description"]')?.content, route + ' description');
+  assert.doesNotMatch(
+    document.querySelector('main').textContent,
+    /Hello, studio/,
+    route + ' starter content',
+  );
+  for (const element of document.querySelectorAll('[href], [src]')) {
+    const url = element.getAttribute('href') ?? element.getAttribute('src');
+    assert.doesNotMatch(
+      url,
+      /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?=[:/]|$)/i,
+      route + ' local URL',
+    );
+  }
+}
+
 for (const lang of languages) {
   for (const key of keys) {
     const route = routePath(key, lang);
     routes.push(route);
     const window = openIndex(route);
     const { document } = window;
+    verifyPage(document, route);
     assert.equal(document.documentElement.lang, lang, route + ' language');
-    assert.equal(document.querySelectorAll('main h1').length, 1, route + ' primary heading');
-    assert.equal(
-      document.querySelector('link[rel="canonical"]')?.href,
-      routeUrl(route),
-      route + ' canonical',
-    );
-    assert.ok(document.querySelector('meta[name="description"]')?.content, route + ' description');
 
     const schema = JSON.parse(document.getElementById('page-structured-data').textContent);
     assert.equal(schema.inLanguage, lang, route + ' structured data language');
@@ -94,11 +111,6 @@ for (const lang of languages) {
       assert.ok(document.querySelector('#usage pre code')?.textContent.includes('@hugomenz/'));
       assert.ok(document.querySelector('#api table tbody tr'));
     }
-    assert.equal(
-      document.querySelector('[href^="http://localhost"], [src^="http://127.0.0.1"]'),
-      null,
-      route,
-    );
     window.close();
   }
 }
@@ -106,8 +118,7 @@ for (const lang of languages) {
 for (const route of legacy) {
   routes.push(route);
   const window = openIndex(route);
-  assert.equal(window.document.querySelectorAll('main h1').length, 1, route);
-  assert.equal(window.document.querySelector('[rel="canonical"]')?.href, routeUrl(route), route);
+  verifyPage(window.document, route);
   window.close();
 }
 const redirect = openIndex('getting-started');
