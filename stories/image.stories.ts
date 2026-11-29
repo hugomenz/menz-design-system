@@ -16,7 +16,7 @@ const meta: Meta<MzImageResult> = {
     },
     src: {
       control: 'text',
-      description: 'HTTP(S), blob or relative image URL; unsafe schemes render the failure state.',
+      description: 'HTTP(S) or relative image URL; unsafe schemes render the failure state.',
     },
     alt: { control: 'text', description: 'Accessible description of the result.' },
     caption: {

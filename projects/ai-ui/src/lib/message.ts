@@ -20,7 +20,7 @@ import { ChatMessage, SourceReference, safeHttpUrl } from './contracts';
         display: block;
       }
       article {
-        padding: 1rem 0;
+        padding: 0.55rem 0;
       }
       .identity {
         display: flex;
@@ -41,7 +41,7 @@ import { ChatMessage, SourceReference, safeHttpUrl } from './contracts';
         white-space: pre-wrap;
         overflow-wrap: anywhere;
         line-height: 1.65;
-        margin: 0.65rem 0 0 2.35rem;
+        margin: 0.4rem 0 0 2.35rem;
         color: var(--mz-text, #f3f4f6);
         font-size: 0.95rem;
       }

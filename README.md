@@ -1,8 +1,10 @@
 # Menz UI
 
-Independent Angular Design Systems and AI UI components by Hugo Martin. Original public code, not an employer library or a provider SDK.
+Standalone Angular components and CSS design tokens by Hugo Martin.
 
-**Try the website:** [English](https://hugomenz.github.io/menz-design-system/), [Deutsch](https://hugomenz.github.io/menz-design-system/de/), [Español](https://hugomenz.github.io/menz-design-system/es/). Chat, approval, voice and image demos render directly in the landing page and documentation; no Storybook navigation or account is needed. Data and provider responses are simulated.
+[English](https://hugomenz.github.io/menz-design-system/) · [Deutsch](https://hugomenz.github.io/menz-design-system/de/) · [Español](https://hugomenz.github.io/menz-design-system/es/)
+
+Use the component catalog to try variants, copy an Angular example and check public inputs, outputs and accessibility. The playground uses deterministic local examples for conversation streaming, cancellation, retry, approvals, voice and images.
 
 ## Packages
 
@@ -26,20 +28,21 @@ npm run build:docs
 npm test
 npm run typecheck:stories
 npx playwright install chromium
+npm run test:studio
 npm run test:storybook
 npm run pack:packages
 npm start
 ```
 
-The studio imports the built package APIs. Build packages before starting development. Install both generated `.tgz` files together in an Angular 21.2 application. Import `@hugomenz/foundations/tokens.css` once in the app's global stylesheet. Public API references and examples live in the studio's `/getting-started/` and `/components/` routes.
+The studio imports the built package APIs. Build packages before starting development. Install both generated `.tgz` files together in an Angular 21.2 application. Import `@hugomenz/foundations/tokens.css` once in the app's global stylesheet. Installation is documented at `/docs/en/`. Public API references and examples are at `/components/`.
 
 ## Documentation and Storybook
 
-Start with the landing page (`/`, `/de/`, `/es/`) or `/docs/en/`, `/docs/de/`, `/docs/es/`. Each includes the same real, interactive Angular demo with localized conversation, approval, voice and image scenarios. The primary CTA stays inside the page. The language switch preserves the current section, and supplementary links into `/storybook/` retain the language through `globals=locale:de` (or `en` / `es`). All seven AI UI components accept `locale`; translated labels include status announcements and accessible names. Explicit text inputs override translated defaults. Existing English defaults and typed events are preserved.
+Studio has a component catalog, foundations, installation guide, playground and changelog. Each has English, German and Spanish URLs. The language switch preserves the current page and the theme setting persists in the browser. Open a component in Storybook to inspect its story with the current locale selected. All seven AI UI components accept `locale`, including visible labels, status announcements and accessible names. Explicit text inputs override translated defaults.
 
 `npm run storybook` starts the Angular explorer on port 6006. It consumes the built packages, not copied component implementations. Stories cover error, retry, cancellation, denied permission and approval states. Controls edit public inputs; Actions expose emitted intent. The composer Ready story includes an interaction check. Storybook's own editor controls remain English; project documentation, changelog and component examples support three languages. The existing journal remains explicitly English.
 
-Add stories under `stories/`, documentation translations in `docs/content.ts`, and release notes in both that file and `CHANGELOG.md`. Keep all three translations consistent. Record changes under Unreleased until a real approved release exists. `npm run build:docs` creates a single artifact in `dist/studio/browser`, with Storybook at its `storybook/` subdirectory. No Storybook code is loaded by the landing page itself.
+Add stories under `stories/`. The public API reference is in `docs/catalog.ts`, with component names and guidance in `docs/component-names.ts` and `docs/catalog-copy.ts`. Update release notes in `docs/content.ts` and `CHANGELOG.md`. Keep all three translations consistent. Record changes under Unreleased until a real approved release exists. `npm run build:docs` creates a single artifact in `dist/studio/browser`, with Storybook at its `storybook/` subdirectory. No Storybook code is loaded by the landing page itself.
 
 ## Application responsibility
 

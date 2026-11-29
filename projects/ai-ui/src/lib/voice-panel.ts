@@ -10,7 +10,7 @@ import { VoiceState } from './contracts';
   template: `<section [attr.aria-label]="copy().voiceLabel">
     <div class="wave" [class.listening]="state() === 'listening'" aria-hidden="true">
       @for (height of bars; track $index) {
-        <i [style.height.px]="height" [style.animation-delay.ms]="$index * 40"></i>
+        <i [style.height.px]="height"></i>
       }
     </div>
     <p role="status">{{ copy().voice[state()] }}</p>
@@ -44,11 +44,11 @@ import { VoiceState } from './contracts';
         display: block;
         width: 5px;
         border-radius: 5px;
-        background: linear-gradient(var(--mz-secondary, #b7a5ff), var(--mz-accent, #c1ff80));
+        background: var(--mz-muted, #b7bdca);
         opacity: 0.6;
       }
       .wave.listening i {
-        animation: voice 0.75s ease-in-out infinite alternate;
+        background: var(--mz-accent, #c1ff80);
         opacity: 1;
       }
       p {
@@ -59,16 +59,6 @@ import { VoiceState } from './contracts';
         margin: 1rem 0;
         font-size: 1.1rem;
         line-height: 1.6;
-      }
-      @keyframes voice {
-        to {
-          transform: scaleY(0.35);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .wave.listening i {
-          animation: none;
-        }
       }
     `,
   ],

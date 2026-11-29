@@ -1,0 +1,114 @@
+<header class="page-heading reference-heading">
+  <a class="back-link" [routerLink]="catalogPath"
+    ><span aria-hidden="true">←</span>
+    {{ entry.package === 'ai-ui' ? c.components : c.foundation }}</a
+  >
+  <h1>{{ info.name }}</h1>
+  <p class="lead">{{ info.description }}</p>
+  <p class="reference-id">
+    <code>{{ entry.selector }}</code><code>&#64;hugomenz/{{ entry.package }}</code>
+  </p>
+</header>
+<nav class="section-nav" [attr.aria-label]="c.sections">
+  @for (section of sections; track section.id) {
+    <a routerLink="." [fragment]="section.id">{{ section.label }}</a>
+  }
+</nav>
+<div class="reference-body">
+  <section class="content-section" id="preview" tabindex="-1">
+    <div class="section-bar">
+      <h2>{{ c.preview }}</h2>
+      <a [href]="story">{{ c.storybook }}</a>
+    </div>
+    <studio-component-preview [entry]="entry" [locale]="locale" />
+    <h3>{{ c.variants }}</h3>
+    <ul class="variant-list">
+      @for (label of labels; track label) {
+        <li>{{ label }}</li>
+      }
+    </ul>
+  </section>
+  <section class="content-section" id="usage" tabindex="-1">
+    <h2>{{ c.usage }}</h2>
+    <p>{{ usage }}</p>
+    @if (entry.slug === 'image') {
+      <p><a href="sample-art.svg" download>sample-art.svg</a></p>
+    }
+    <studio-snippet [code]="code" label="TypeScript" [locale]="locale" />
+    <p class="reference-link">
+      <a [href]="source">{{ c.source }}</a>
+    </p>
+  </section>
+  <section class="content-section" id="api" tabindex="-1">
+    <h2>{{ c.api }}</h2>
+    <table>
+      <caption>
+        {{
+          c.inputs
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ c.member }}</th>
+          <th scope="col">{{ c.type }}</th>
+          <th scope="col">{{ c.default }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (member of entry.inputs; track member.name) {
+          <tr>
+            <th scope="row">
+              <code>{{ member.name }}</code>
+            </th>
+            <td>
+              <code>{{ member.type }}</code>
+            </td>
+            <td>
+              @if (member.defaultValue; as value) {
+                <code>{{ value }}</code>
+              } @else {
+                {{ c.required }}
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (entry.outputs.length) {
+      <table>
+        <caption>
+          {{
+            entry.slug === 'button' ? c.nativeEvent : c.outputs
+          }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ c.member }}</th>
+            <th scope="col">{{ c.type }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (member of entry.outputs; track member.name) {
+            <tr>
+              <th scope="row">
+                <code>{{ member.name }}</code>
+              </th>
+              <td>
+                <code>{{ member.type }}</code>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p class="reference-link">{{ c.noOutputs }}</p>
+    }
+    @if (typeDefinition) {
+      <pre><code>{{ typeDefinition }}</code></pre>
+    }
+  </section>
+  <section class="content-section" id="accessibility" tabindex="-1">
+    <h2>{{ c.access }}</h2>
+    <p>{{ accessibility }}</p>
+  </section>
+</div>

@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme='dark'] {
   --mz-bg: #111318;
   --mz-panel: #1a1d25;
   --mz-raised: #242832;
@@ -47,12 +48,10 @@
   font: 600 0.9rem/1.2 var(--mz-font);
   cursor: pointer;
   text-decoration: none;
-  transition:
-    transform 0.18s,
-    background 0.18s;
 }
-.mz-button:hover:not(:disabled) {
-  transform: translateY(-2px);
+.mz-button:hover:not(:disabled):not([aria-disabled='true']) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .mz-button[data-variant='secondary'] {
   background: var(--mz-raised);
@@ -71,12 +70,4 @@
 .mz-button:focus-visible {
   outline: 3px solid var(--mz-secondary);
   outline-offset: 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mz-button {
-    transition: none;
-  }
-  .mz-button:hover:not(:disabled) {
-    transform: none;
-  }
 }
