@@ -76,7 +76,7 @@ import { ImageState, safeImageUrl } from './contracts';
       }
       .empty span {
         font-size: 3rem;
-        color: var(--mz-secondary, #b7a5ff);
+        color: var(--mz-muted, #b7bdca);
       }
       p {
         font-size: 0.9rem;

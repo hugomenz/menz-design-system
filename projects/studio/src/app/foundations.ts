@@ -15,6 +15,10 @@ const colorTokens = [
   ['--mz-text', ['Primary text', 'Haupttext', 'Texto principal']],
   ['--mz-muted', ['Supporting text', 'Ergänzender Text', 'Texto secundario']],
   ['--mz-line', ['Dividers and borders', 'Trennlinien und Rahmen', 'Separadores y bordes']],
+  [
+    '--mz-control-line',
+    ['Form and control borders', 'Rahmen für Bedienelemente', 'Bordes de campos y controles'],
+  ],
   ['--mz-accent', ['Primary action', 'Primäre Aktion', 'Acción principal']],
   [
     '--mz-on-accent',

@@ -70,11 +70,12 @@ export class Demo {
   readonly mode = linkedSignal(() => this.initialMode());
   readonly prompt = signal('');
   readonly run = signal<RunSnapshot>({ state: 'idle', text: '' });
-  readonly messages = computed<ChatMessage[]>(() =>
-    this.prompt()
-      ? [{ id: 'prompt', role: 'user', text: this.prompt() }]
-      : [{ id: 'hello', role: 'assistant', text: this.c().hello }],
-  );
+  readonly busy = computed(() => this.run().state === 'streaming');
+  readonly messages = computed<ChatMessage[]>(() => {
+    const prompt = this.prompt();
+    if (prompt) return [{ id: 'prompt', role: 'user', text: prompt }];
+    return this.compact() ? [] : [{ id: 'hello', role: 'assistant', text: this.c().hello }];
+  });
   readonly response = computed<ChatMessage>(() => ({
     id: 'response',
     role: 'assistant',
@@ -119,7 +120,7 @@ export class Demo {
   }
 
   send(prompt: string) {
-    if (this.run().state === 'streaming') return;
+    if (this.busy()) return;
     this.restoreFocusFrom('mz-prompt-composer, mz-activity', 'mz-prompt-composer button');
     this.prompt.set(prompt);
     this.run.update((run) => reduceRun(run, { type: 'start' }));
@@ -135,7 +136,7 @@ export class Demo {
     }, 75);
   }
 
-  stopStreaming(type: 'cancel' | 'complete') {
+  stopStreaming(type: 'cancel' | 'complete' = 'cancel') {
     this.restoreFocusFrom('mz-prompt-composer', 'mz-prompt-composer textarea');
     clearInterval(this.chatTimer);
     this.run.update((run) => reduceRun(run, { type }));
@@ -143,7 +144,7 @@ export class Demo {
 
   fail() {
     clearInterval(this.chatTimer);
-    if (this.run().state !== 'streaming') {
+    if (!this.busy()) {
       if (!this.prompt()) this.prompt.set(this.c().prompt);
       this.run.update((run) => reduceRun(run, { type: 'start' }));
     }

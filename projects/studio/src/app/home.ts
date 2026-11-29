@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MzButton } from '@hugomenz/foundations';
 import { Demo } from './demo';
 import { ComponentList } from './components';
 import { Snippet } from './snippet';
@@ -10,30 +9,27 @@ import { siteCopy } from './site-copy';
 
 @Component({
   selector: 'studio-home',
-  imports: [RouterLink, MzButton, Demo, Snippet, ComponentList],
+  imports: [RouterLink, Demo, Snippet, ComponentList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<header class="page-heading home-heading">
       <h1>{{ c.homeTitle }}</h1>
       <p class="lead">{{ c.homeIntro }}</p>
-      <div class="action-row">
-        <a mzButton [routerLink]="path('components')">{{ c.browse }}</a>
-        <a class="text-action" [routerLink]="path('docs')">{{ c.install }}</a>
+      <div class="home-links">
+        <a [routerLink]="path('components')">{{ c.browse }}</a>
+        <a [routerLink]="path('docs')">{{ c.install }}</a>
       </div>
     </header>
     <section class="home-example" id="demo" aria-labelledby="example-heading">
-      <div class="section-bar">
-        <h2 id="example-heading">{{ c.sampleHeading }}</h2>
-        <a [routerLink]="path('playground')"
-          >{{ c.openPlayground }} <span aria-hidden="true">→</span></a
-        >
-      </div>
+      <h2 id="example-heading">{{ c.sampleHeading }}</h2>
+      <p class="sample-note">{{ c.sampleNote }}</p>
       <div class="sample-layout">
         <studio-demo [locale]="locale" [compact]="true" />
         <div class="sample-code">
           <studio-snippet [code]="template" [label]="c.example" [locale]="locale" />
-          <a [routerLink]="path('components/composer')"
-            ><code>mz-prompt-composer</code> <span aria-hidden="true">→</span></a
-          >
+          <div class="sample-links">
+            <a [routerLink]="path('components/composer')"><code>mz-prompt-composer</code></a>
+            <a [routerLink]="path('playground')">{{ c.openPlayground }}</a>
+          </div>
         </div>
       </div>
     </section>
@@ -51,17 +47,11 @@ export class Home {
   readonly repository = repository;
   readonly path = (page: string) => sitePath(page, this.locale);
   readonly template = [
-    '<mz-activity',
-    `  locale="${this.locale}"`,
-    '  [state]="run().state"',
-    '  (retried)="retry()"',
-    '/>',
-    '',
     '<mz-prompt-composer',
     `  locale="${this.locale}"`,
-    '  [busy]="isStreaming()"',
+    '  [busy]="busy()"',
     '  (submitted)="send($event)"',
-    '  (cancelled)="stop()"',
+    '  (cancelled)="stopStreaming()"',
     '/>',
   ].join('\n');
 

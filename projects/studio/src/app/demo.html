@@ -25,6 +25,7 @@
           <mz-sources [locale]="locale()" [sources]="sources()" />
         }
         <mz-activity
+          [class.visually-hidden]="compact() && run().state === 'idle'"
           [locale]="locale()"
           [state]="run().state"
           [error]="run().error || ''"
@@ -35,7 +36,7 @@
             type="button"
             mzButton
             variant="quiet"
-            [attr.aria-disabled]="run().state === 'streaming' ? 'true' : null"
+            [attr.aria-disabled]="busy() ? 'true' : null"
             (click)="startSample()"
           >
             {{ c().try }}
@@ -44,10 +45,10 @@
         </div>
         <mz-prompt-composer
           [locale]="locale()"
-          [busy]="run().state === 'streaming'"
+          [busy]="busy()"
           [placeholder]="c().placeholder"
           (submitted)="send($event)"
-          (cancelled)="stopStreaming('cancel')"
+          (cancelled)="stopStreaming()"
         />
       }
       @case ('tools') {

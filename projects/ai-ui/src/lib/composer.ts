@@ -35,10 +35,7 @@ import { MzButton } from '@hugomenz/foundations';
   styles: [
     `
       form {
-        border: 1px solid var(--mz-line, #3b424f);
-        background: var(--mz-raised, #242832);
-        border-radius: var(--mz-radius, 16px);
-        padding: 0.8rem;
+        margin: 0;
       }
       label > span {
         display: block;

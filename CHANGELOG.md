@@ -8,6 +8,7 @@ Localized versions are available at `/changelog/en/`, `/changelog/de/` and `/cha
 - Rebuilt Studio as a searchable Angular component reference, with interactive variants, API tables, copyable Angular examples and accessibility notes in English, German and Spanish.
 - Added a dedicated playground for streaming, cancellation, errors, retries, denied permissions and human approval.
 - Added persistent light, dark and system themes, localized documentation URLs and static metadata for the new reference pages.
+- Shared neutral color tokens across Studio and Storybook. Moved the interactive composer and its Angular template higher in the overview.
 
 ## Website update — 2026-11-28
 

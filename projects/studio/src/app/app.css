@@ -2,7 +2,7 @@
   display: block;
 }
 .skip-link {
-  position: absolute;
+  position: fixed;
   z-index: 5;
   inset: 0.75rem auto auto 0.75rem;
   transform: translateY(-200%);
@@ -42,8 +42,8 @@
   grid-auto-flow: column;
   justify-content: center;
   align-content: center;
-  background: var(--mz-accent);
-  color: var(--mz-on-accent);
+  background: var(--mz-raised);
+  color: var(--mz-text);
   font: 750 1.08rem/1 var(--mz-mono);
   border-radius: 5px;
   width: 2rem;
@@ -98,7 +98,7 @@
   list-style: none;
   padding: 0.3rem 0.55rem;
   color: var(--mz-text);
-  border: 1px solid var(--studio-control);
+  border: 1px solid var(--mz-control-line);
   border-radius: 5px;
   cursor: pointer;
   font-weight: 650;
@@ -123,7 +123,7 @@
   inset: calc(100% + 0.45rem) 0 auto auto;
   min-width: 10rem;
   background: var(--mz-panel);
-  border: 1px solid var(--studio-control);
+  border: 1px solid var(--mz-control-line);
   border-radius: 5px;
   padding: 0.25rem;
 }
@@ -162,7 +162,7 @@
 }
 .site-index {
   border-inline-end: 1px solid var(--mz-line);
-  background: var(--studio-sidebar);
+  background: var(--mz-panel);
 }
 .site-index nav {
   position: sticky;
@@ -185,10 +185,12 @@
 .site-index a:hover,
 .site-index a[aria-current] {
   background: var(--studio-selected);
-  color: var(--mz-accent);
+  color: var(--mz-text);
 }
 .site-index a[aria-current] {
   font-weight: 700;
+  border-inline-start: 2px solid var(--mz-accent);
+  padding-inline-start: calc(0.68rem - 2px);
 }
 .site-index .index-title {
   margin-top: 0.9rem;

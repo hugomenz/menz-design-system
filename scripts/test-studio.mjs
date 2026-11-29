@@ -149,9 +149,46 @@ try {
   await heading('Playground').waitFor();
   assert.match(page.url(), /\/de\/playground\/?$/);
 
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await go('');
+  const sampleCode = page.locator('#demo pre code');
+  assert.match(await sampleCode.textContent(), /^<mz-prompt-composer/);
+  const codeBox = await sampleCode.boundingBox();
+  const composerBox = await message.boundingBox();
+  assert.ok(codeBox && codeBox.y + 20 < 667, 'Start of the example is in the first viewport');
+  assert.ok(composerBox && composerBox.y + composerBox.height < 667, 'Composer is in view');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
+  await button('Copy Angular template').click();
+  await text('Copied to clipboard.').waitFor();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await sampleCode.textContent(),
+  );
+
+  const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const waitForBackground = (color) =>
+    page.waitForFunction(
+      (expected) => getComputedStyle(document.body).backgroundColor === expected,
+      color,
+    );
+  const systemDark = await background();
+  await page.getByLabel('Theme', { exact: true }).selectOption('light');
+  await page.waitForFunction(
+    (previous) => getComputedStyle(document.body).backgroundColor !== previous,
+    systemDark,
+  );
+  const light = await background();
+  await page.reload();
+  await waitForBackground(light);
+  await page.getByLabel('Theme', { exact: true }).selectOption('system');
+  await waitForBackground(systemDark);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await waitForBackground(light);
+
   assert.deepEqual(errors, [], 'Unexpected browser errors');
   console.log(
-    'Verified Studio keyboard, catalog, code copy, locale, theme, playground and 320 px navigation.',
+    'Verified Studio keyboard, catalog, clipboard, locale, system theme, playground and mobile layout.',
   );
 } finally {
   await browser?.close();

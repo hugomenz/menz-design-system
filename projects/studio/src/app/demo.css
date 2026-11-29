@@ -3,13 +3,10 @@
   min-width: 0;
 }
 .demo-shell {
-  border: 1px solid var(--mz-line);
-  border-radius: var(--mz-radius);
-  background: var(--mz-panel);
+  border-block: 1px solid var(--mz-line);
 }
 .compact {
   border: 0;
-  border-radius: 0;
 }
 .scenario-bar {
   padding-inline: 1rem;
@@ -75,4 +72,14 @@ mz-sources {
 .demo-actions + mz-prompt-composer {
   display: block;
   margin-top: 0.65rem;
+}
+
+.compact .demo-body {
+  padding: 0;
+}
+.compact mz-activity {
+  margin-block: 0;
+}
+.compact .demo-actions {
+  margin-top: var(--mz-space-2);
 }

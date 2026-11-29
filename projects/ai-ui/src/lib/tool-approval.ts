@@ -55,7 +55,7 @@ import { ApprovalState, ToolDecision } from './contracts';
       }
       .glyph {
         font-size: 1.6rem;
-        color: var(--mz-secondary, #b7a5ff);
+        color: var(--mz-muted, #b7bdca);
       }
       h3 {
         margin: 0;

@@ -1,31 +1,12 @@
 @import '../../foundations/tokens.css';
 
-:root {
+/* The site follows the OS until a data-theme override is present. */
+:root:not([data-theme]) {
   color-scheme: light dark;
-  --mz-bg: light-dark(#fafbf8, #171c19);
-  --mz-panel: light-dark(#fff, #1e2621);
-  --mz-raised: light-dark(#f0f3ee, #28332b);
-  --mz-text: light-dark(#17221c, #edf2ec);
-  --mz-muted: light-dark(#4e5c53, #b6c2b8);
-  --mz-line: light-dark(#d6ded6, #3c4b41);
-  --mz-accent: light-dark(#245139, #bbde9c);
-  --mz-on-accent: light-dark(#fff, #172518);
-  --mz-secondary: light-dark(#315ec0, #a3c3ff);
-  --mz-warning: light-dark(#775015, #f0cb89);
-  --mz-danger: light-dark(#a12938, #ffabb6);
+}
+:root {
   --mz-radius: 8px;
-  --mz-control-line: var(--studio-control);
-  --studio-sidebar: light-dark(#f2f5ef, #1a211c);
-  --studio-selected: light-dark(#e4eddf, #273829);
-  --studio-control: light-dark(#7d8b80, #839588);
-}
-:root[data-theme='light'],
-.token-stage[data-theme='light'] {
-  color-scheme: light;
-}
-:root[data-theme='dark'],
-.token-stage[data-theme='dark'] {
-  color-scheme: dark;
+  --studio-selected: light-dark(#e8e8e8, #303030);
 }
 * {
   box-sizing: border-box;
@@ -58,12 +39,16 @@ select,
 textarea {
   min-width: 0;
 }
+input,
+textarea {
+  caret-color: var(--mz-accent);
+}
 input[type='search'],
 select {
   min-height: 2.6rem;
   color: var(--mz-text);
   background-color: var(--mz-panel);
-  border: 1px solid var(--studio-control);
+  border: 1px solid var(--mz-control-line);
   border-radius: 5px;
   padding: 0.35rem 0.6rem;
 }
@@ -150,32 +135,34 @@ hr {
   font-size: clamp(1rem, 1.5vw, 1.16rem);
   margin-bottom: 0;
 }
+.home-heading {
+  margin-bottom: var(--mz-space-4);
+}
+.home-heading h1 {
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  margin-bottom: var(--mz-space-2);
+}
 .home-heading .lead {
-  max-width: 35rem;
+  max-width: 48rem;
+}
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem var(--mz-space-4);
+  margin-top: var(--mz-space-2);
+}
+.home-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 .action-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-}
-.text-action {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-.page-heading .action-row {
-  margin-top: 1.25rem;
-}
-.mz-button[data-variant='secondary'],
-.mz-button[data-variant='quiet'] {
-  border-color: var(--studio-control);
-}
-.mz-button[aria-disabled='true'] {
-  cursor: not-allowed;
-  opacity: 0.65;
 }
 .link-button {
   min-height: 2.5rem;
@@ -205,47 +192,48 @@ hr {
 .home-example {
   margin-bottom: 2.35rem;
 }
+.home-example h2 {
+  margin-bottom: var(--mz-space-1);
+}
+.sample-note {
+  font-size: 0.88rem;
+  margin-bottom: var(--mz-space-3);
+}
 .sample-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.9fr);
-  border: 1px solid var(--mz-line);
-  border-radius: var(--mz-radius);
-  background: var(--mz-panel);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: var(--mz-space-6);
+  border-block: 1px solid var(--mz-line);
+  padding-block: var(--mz-space-3);
 }
 .sample-code {
-  --mz-panel: #1c2b23;
-  --mz-raised: #22352a;
-  --mz-text: #e3f1e7;
-  --mz-muted: #c7dacc;
-  --mz-line: #3f5347;
-  --mz-secondary: #a3c3ff;
-  --studio-control: #9bb5a2;
-  background: var(--mz-panel);
-  color: var(--mz-text);
-  border-radius: 0 calc(var(--mz-radius) - 1px) calc(var(--mz-radius) - 1px) 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
+  border-inline-start: 1px solid var(--mz-line);
+  padding-inline-start: var(--mz-space-6);
 }
 .sample-code .snippet {
   border: 0;
   margin: 0;
 }
 .sample-code .snippet-bar {
-  background: transparent;
-  color: var(--mz-muted);
+  padding: 0 0 var(--mz-space-2);
+  border: 0;
 }
 .sample-code pre {
-  background: transparent;
-  color: #d4e5b7;
-  padding: 1.2rem 1rem;
+  border-radius: var(--mz-radius);
+  padding: var(--mz-space-3);
 }
-.sample-code > a {
-  display: inline-block;
-  color: #d7ecdd;
-  margin: auto 0 0;
-  border-top: 1px solid var(--mz-line);
-  padding: 0.7rem 1rem;
+.sample-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--mz-space-4);
+  margin-top: var(--mz-space-2);
+}
+.sample-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.88rem;
 }
 .snippet {
   border: 1px solid var(--mz-line);
@@ -309,7 +297,7 @@ hr {
   font-size: 0.88rem;
 }
 .index-arrow {
-  color: var(--mz-accent);
+  color: var(--mz-muted);
 }
 .catalog-filter {
   margin-bottom: 1.25rem;
@@ -350,7 +338,7 @@ hr {
   margin: 0.9rem 0 0;
 }
 .reference-id code:first-child {
-  color: var(--mz-accent);
+  color: var(--mz-text);
   font-weight: 650;
 }
 .section-nav {
@@ -394,18 +382,14 @@ hr {
 }
 .example-panel {
   min-width: 0;
-  border: 1px solid var(--mz-line);
-  border-radius: var(--mz-radius);
-  background: var(--mz-panel);
+  border-block: 1px solid var(--mz-line);
 }
 .example-toolbar {
-  background: var(--mz-raised);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.55rem 0.9rem;
   padding: 0.7rem 1rem;
-  border-radius: calc(var(--mz-radius) - 1px) calc(var(--mz-radius) - 1px) 0 0;
   border-bottom: 1px solid var(--mz-line);
 }
 .example-toolbar select {
@@ -435,7 +419,7 @@ hr {
   margin-inline-start: 0.35rem;
 }
 .notice {
-  border-inline-start: 0.25rem solid var(--studio-control);
+  border-inline-start: 0.25rem solid var(--mz-control-line);
   padding: 0.6rem 0.75rem;
   font-size: 0.95rem;
 }
@@ -492,7 +476,7 @@ tbody th {
   aspect-ratio: 1;
   display: inline-block;
   vertical-align: -0.22rem;
-  border: 1px solid var(--studio-control);
+  border: 1px solid var(--mz-control-line);
   border-radius: 3px;
   margin-inline-end: 0.55rem;
 }
@@ -527,9 +511,12 @@ tbody th {
 @media (max-width: 680px) {
   .sample-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--mz-space-4);
   }
   .sample-code {
-    border-radius: 0 0 calc(var(--mz-radius) - 1px) calc(var(--mz-radius) - 1px);
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--mz-line);
+    padding: var(--mz-space-2) 0 0;
   }
   .component-index a {
     grid-template-columns: minmax(0, 1fr) auto;

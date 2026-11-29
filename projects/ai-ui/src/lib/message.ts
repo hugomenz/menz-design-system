@@ -35,7 +35,7 @@ import { ChatMessage, SourceReference, safeHttpUrl } from './contracts';
         height: 28px;
         border-radius: 8px;
         background: var(--mz-raised, #242832);
-        color: var(--mz-accent, #c1ff80);
+        color: var(--mz-text, #f3f4f6);
       }
       p {
         white-space: pre-wrap;

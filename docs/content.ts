@@ -40,6 +40,7 @@ export const docsCopy = {
     redesign: [
       'Localized component reference with live variants, copyable examples, typed API and accessibility guidance.',
       'Dedicated playground and a theme preference that persists across visits.',
+      'Studio and Storybook use neutral color tokens. The overview opens with the prompt composer and its Angular template.',
     ],
     baseline: [
       'Two Angular libraries with semantic tokens, native buttons and badges.',
@@ -89,6 +90,7 @@ export const docsCopy = {
     redesign: [
       'Lokalisierte Komponentenreferenz mit interaktiven Varianten, kopierbaren Beispielen, typisierter API und Hinweisen zur Barrierefreiheit.',
       'Separater Playground und ein Designmodus, der für weitere Besuche gespeichert wird.',
+      'Studio und Storybook nutzen neutrale Farbtokens. In der Übersicht stehen Nachrichteneingabe und Angular-Template am Anfang.',
     ],
     baseline: [
       'Zwei Angular-Bibliotheken mit semantischen Tokens, nativen Buttons und Badges.',
@@ -138,6 +140,7 @@ export const docsCopy = {
     redesign: [
       'Fichas en tres idiomas con variantes interactivas, ejemplos copiables, API tipada y pautas de accesibilidad.',
       'Playground propio y una preferencia de tema que se conserva entre visitas.',
+      'Studio y Storybook comparten tokens de color neutros. La portada empieza con el editor de mensajes y su plantilla Angular.',
     ],
     baseline: [
       'Dos librerías Angular con tokens semánticos, botones nativos y badges.',
