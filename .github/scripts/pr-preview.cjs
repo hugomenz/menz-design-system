@@ -136,9 +136,9 @@ async function cloudflare(config, endpoint, method = 'GET') {
       signal: AbortSignal.timeout(15000),
     },
   );
-  if (method === 'DELETE' && response.status === 404) return;
-  const result = await response.json();
-  if (!response.ok || !result.success) {
+  if (method === 'DELETE' && (response.ok || response.status === 404)) return;
+  const result = response.ok ? await response.json() : null;
+  if (!result?.success) {
     throw new Error(`Cloudflare ${method} failed (HTTP ${response.status}).`);
   }
   return result.result;

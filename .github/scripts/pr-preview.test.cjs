@@ -212,7 +212,7 @@ test('targets a separate Worker for each PR and requires credentials', () => {
 });
 
 test('cleanup deletes only the PR Worker and treats a missing Worker as removed', async (t) => {
-  const { github, context, pr, comments } = fixture();
+  const { github, context, pr, comments, writes } = fixture();
   const previous = {
     id: 1,
     user: { login: 'github-actions[bot]' },
@@ -220,6 +220,7 @@ test('cleanup deletes only the PR Worker and treats a missing Worker as removed'
   };
   comments.push(previous);
   pr.labels = [];
+  let status = 204;
   t.mock.method(global, 'fetch', async (url, options) => {
     assert.equal(
       url,
@@ -228,7 +229,7 @@ test('cleanup deletes only the PR Worker and treats a missing Worker as removed'
         '/workers/scripts/menz-design-system-preview-pr-123',
     );
     assert.equal(options.method, 'DELETE');
-    return new Response(null, { status: 404 });
+    return new Response(null, { status });
   });
   const before = {
     CLOUDFLARE_ACCOUNT_ID: process.env.CLOUDFLARE_ACCOUNT_ID,
@@ -246,4 +247,7 @@ test('cleanup deletes only the PR Worker and treats a missing Worker as removed'
   });
   await reconcile(github, context, { action: 'remove', number }, console);
   assert.equal(previous.body, marker + '\nPreview removed.');
+  status = 404;
+  await reconcile(github, context, { action: 'remove', number }, console);
+  assert.deepEqual(writes, [{ action: 'update', id: 1 }]);
 });
