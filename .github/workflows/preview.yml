@@ -1,0 +1,98 @@
+name: Manage PR preview
+
+on:
+  workflow_run:
+    workflows: [Verify packages and studio]
+    types: [completed]
+  pull_request_target:
+    branches: [main]
+    types: [unlabeled, closed]
+
+permissions: {}
+
+jobs:
+  plan:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'pull_request_target' &&
+       ((github.event.action == 'unlabeled' && github.event.label.name == 'deploy-preview') ||
+        (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'deploy-preview'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      preview: ${{ steps.plan.outputs.preview }}
+      pr: ${{ steps.plan.outputs.pr }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        id: plan
+        with:
+          script: |
+            const preview = await require('./.github/scripts/pr-preview.cjs').plan(github, context);
+            if (preview) {
+              core.setOutput('preview', JSON.stringify(preview));
+              core.setOutput('pr', preview.number);
+            } else {
+              core.info('No current preview to change.');
+            }
+
+  reconcile:
+    needs: plan
+    if: needs.plan.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pr-preview
+    concurrency:
+      group: preview-hosting-pr-${{ needs.plan.outputs.pr }}
+      queue: max
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+    env:
+      PREVIEW: ${{ needs.plan.outputs.preview }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        id: current
+        with:
+          script: |
+            const preview = JSON.parse(process.env.PREVIEW);
+            const operation = await require('./.github/scripts/pr-preview.cjs').current(github, context, preview);
+            core.setOutput('operation', operation);
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        if: steps.current.outputs.operation == 'deploy'
+        with:
+          artifact-ids: ${{ fromJSON(env.PREVIEW).artifact }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pr-preview/assets/menz-design-system
+          merge-multiple: true
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.current.outputs.operation == 'deploy'
+        with:
+          node-version: '22'
+      - name: Install Wrangler
+        if: steps.current.outputs.operation == 'deploy'
+        run: npm install --prefix "$RUNNER_TEMP/preview-cli" --no-audit --no-fund --no-save wrangler@4.169.1
+      - name: Update preview and PR comment
+        if: steps.current.outputs.operation != 'skip'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        with:
+          script: |
+            const preview = JSON.parse(process.env.PREVIEW);
+            await require('./.github/scripts/pr-preview.cjs').reconcile(github, context, preview, core);

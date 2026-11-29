@@ -51,7 +51,20 @@ Add an article in `projects/studio/src/app/articles.ts` with a unique slug, publ
 
 ## Deployment
 
-PR CI builds both libraries, Studio and Storybook, checks story types, runs behavior tests, validates localized metadata and verifies an independent tarball consumer. Chromium then renders every story, executes its play function where present and fails on accessibility-addon violations. This is a targeted automated check, not a full accessibility audit. CI uploads a downloadable preview artifact. The Pages workflow repeats these gates and deploys the combined build from `main` after merge, or by manual dispatch on `main`, using `/menz-design-system/` as the base URL. It never publishes from feature branches. The repository owner authorized initial Pages setup and publication on 2026-11-28. Keep protections intact; review future production changes before merge. No npm publishing workflow is configured.
+The Pages workflow builds, tests and publishes from `main` after merge, or by manual dispatch on `main`. It serves the combined Studio and Storybook build at `/menz-design-system/`.
+
+### Pull request previews
+
+Add **`deploy-preview`** to a PR targeting `main` to run CI and publish the verified Studio and Storybook artifact. Each PR gets its own public Workers address, such as `menz-design-system-preview-pr-123.<account>.workers.dev/menz-design-system/`. GitHub Actions posts the link and commit in one PR comment. Each push cancels an outdated build and refreshes the same preview. Remove the label or close the PR to delete its Worker and update the comment. PRs without the label skip the build.
+
+A maintainer applies the label. Fork builds follow GitHub's normal workflow approval settings. The build uses a read-only token. The publishing workflow runs from `main`, checks the current PR, and serves the build as static files. Preview responses include a `noindex` header.
+
+#### One-time setup
+
+1. Enable a `workers.dev` subdomain in the Cloudflare account used for previews. A separate Worker is created only for each active preview.
+2. In GitHub **Settings → Environments**, use `pr-preview` with the deployment branch rule set to **only `main`**. Add environment variable `CLOUDFLARE_ACCOUNT_ID` and environment secret `CLOUDFLARE_API_TOKEN`. Scope the token to the preview account with **Workers Scripts Edit**. Keep the token in this environment.
+3. If the repository needs the label, create `deploy-preview` under **Issues → Labels**, or run `gh label create deploy-preview --color 1d76db`.
+4. Once the workflows are on `main`, apply the label to a PR. Remove and re-add it on a PR that already carried the label before setup.
 
 The development dependency override pins `webpack-dev-middleware` to 7.4.6, the patched 7.x version listed by GHSA-g84c-rxfj-3j2c. The deployed output is static and contains no development server. Do not expose a development server publicly.
 
