@@ -41,6 +41,7 @@ export const docsCopy = {
       'Localized component reference with live variants, copyable examples, typed API and accessibility guidance.',
       'Dedicated playground and a theme preference that persists across visits.',
       'Studio and Storybook use neutral color tokens. The overview opens with the prompt composer and its Angular template.',
+      'Voice and image previews now show distinct activity while listening, processing or generating, with static states when reduced motion is requested.',
     ],
     baseline: [
       'Two Angular libraries with semantic tokens, native buttons and badges.',
@@ -91,6 +92,7 @@ export const docsCopy = {
       'Lokalisierte Komponentenreferenz mit interaktiven Varianten, kopierbaren Beispielen, typisierter API und Hinweisen zur Barrierefreiheit.',
       'Separater Playground und ein Designmodus, der für weitere Besuche gespeichert wird.',
       'Studio und Storybook nutzen neutrale Farbtokens. In der Übersicht stehen Nachrichteneingabe und Angular-Template am Anfang.',
+      'Sprach- und Bildvorschauen zeigen Zuhören, Verarbeitung und Generierung mit unterscheidbarer Bewegung; bei reduzierter Bewegung bleiben sie statisch.',
     ],
     baseline: [
       'Zwei Angular-Bibliotheken mit semantischen Tokens, nativen Buttons und Badges.',
@@ -141,6 +143,7 @@ export const docsCopy = {
       'Fichas en tres idiomas con variantes interactivas, ejemplos copiables, API tipada y pautas de accesibilidad.',
       'Playground propio y una preferencia de tema que se conserva entre visitas.',
       'Studio y Storybook comparten tokens de color neutros. La portada empieza con el editor de mensajes y su plantilla Angular.',
+      'Las vistas de voz e imagen distinguen escucha, procesamiento y generación mediante movimiento; con movimiento reducido permanecen estáticas.',
     ],
     baseline: [
       'Dos librerías Angular con tokens semánticos, botones nativos y badges.',
