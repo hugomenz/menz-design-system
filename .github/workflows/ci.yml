@@ -1,19 +1,32 @@
 name: Verify packages and studio
 on:
   pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled]
   push:
     branches: [main]
 permissions:
   contents: read
 jobs:
   verify:
+    if: >-
+      github.event_name == 'push' ||
+      (contains(github.event.pull_request.labels.*.name, 'deploy-preview') &&
+       (github.event.action != 'labeled' || github.event.label.name == 'deploy-preview'))
     runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && format('preview-build-pr-{0}', github.event.number) || format('verify-main-{0}-{1}', github.run_id, github.run_attempt) }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - run: node --test .github/scripts/pr-preview.test.cjs
       - run: npm ci
       - run: npm run format:check
       - run: npm run build:docs
@@ -24,6 +37,7 @@ jobs:
       - run: npm run test:storybook
       - uses: actions/upload-artifact@v4
         with:
-          name: studio-storybook-preview
+          name: ${{ github.event_name == 'pull_request' && format('studio-preview-pr-{0}-attempt-{1}', github.event.number, github.run_attempt) || 'studio-storybook-preview' }}
           path: dist/studio/browser
+          if-no-files-found: error
           retention-days: 7
