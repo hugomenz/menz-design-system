@@ -1,0 +1,134 @@
+<section class="demo-shell" [class.compact]="compact()" [attr.aria-label]="c().label">
+  @if (!compact()) {
+    <div class="scenario-bar">
+      <nav [attr.aria-label]="ui().scenario">
+        @for (item of modes; track item; let i = $index) {
+          <button type="button" [attr.aria-pressed]="mode() === item" (click)="mode.set(item)">
+            {{ c().modes[i] }}
+          </button>
+        }
+      </nav>
+    </div>
+  }
+  <div class="demo-body">
+    @switch (mode()) {
+      @case ('chat') {
+        <div class="conversation">
+          @for (message of messages(); track message.id) {
+            <mz-chat-message [locale]="locale()" [message]="message" />
+          }
+          @if (run().text) {
+            <mz-chat-message [locale]="locale()" [message]="response()" />
+          }
+        </div>
+        @if (run().state === 'complete') {
+          <mz-sources [locale]="locale()" [sources]="sources()" />
+        }
+        <mz-activity
+          [class.visually-hidden]="compact() && run().state === 'idle'"
+          [locale]="locale()"
+          [state]="run().state"
+          [error]="run().error || ''"
+          (retried)="send(prompt())"
+        />
+        <div class="demo-actions">
+          <button
+            type="button"
+            mzButton
+            variant="quiet"
+            [attr.aria-disabled]="busy() ? 'true' : null"
+            (click)="startSample()"
+          >
+            {{ c().try }}
+          </button>
+          <button type="button" class="link-button" (click)="fail()">{{ c().fail }}</button>
+        </div>
+        <mz-prompt-composer
+          [locale]="locale()"
+          [busy]="busy()"
+          [placeholder]="c().placeholder"
+          (submitted)="send($event)"
+          (cancelled)="stopStreaming()"
+        />
+      }
+      @case ('tools') {
+        <mz-tool-approval
+          [locale]="locale()"
+          [actionId]="toolId"
+          [title]="c().toolTitle"
+          [description]="c().toolDescription"
+          [payload]="toolPayload"
+          [state]="approval()"
+          [notice]="c().toolNotice"
+          (decided)="decide($event)"
+        />
+        <div class="demo-actions">
+          <button
+            id="reset-approval"
+            mzButton
+            variant="quiet"
+            type="button"
+            (click)="approval.set('pending')"
+          >
+            {{ c().resetApproval }}
+          </button>
+        </div>
+      }
+      @case ('voice') {
+        <mz-voice-panel
+          [locale]="locale()"
+          [state]="voice()"
+          [transcript]="voice() === 'complete' ? c().transcript : ''"
+          [startLabel]="c().startVoice"
+          (started)="startVoice()"
+          (stopped)="finishVoice()"
+        />
+        <p class="demo-note">{{ c().voiceNotice }}</p>
+        <div class="demo-actions">
+          <button
+            id="deny-voice"
+            type="button"
+            mzButton
+            variant="quiet"
+            (click)="setVoice('denied')"
+          >
+            {{ c().denied }}
+          </button>
+          <button type="button" class="link-button" (click)="setVoice('idle')">
+            {{ c().reset }}
+          </button>
+          <button type="button" class="link-button" (click)="useText()">{{ ui().toText }}</button>
+        </div>
+      }
+      @case ('images') {
+        <mz-image-result
+          [locale]="locale()"
+          [state]="imageState()"
+          [src]="sampleImage"
+          [alt]="c().imageAlt"
+          [caption]="c().imageCaption"
+          (retried)="generateImage()"
+        />
+        <div class="demo-actions">
+          <button
+            id="generate-image"
+            mzButton
+            type="button"
+            (click)="generateImage()"
+            [disabled]="imageState() === 'generating'"
+          >
+            {{ c().startImage }}
+          </button>
+          <button id="fail-image" mzButton type="button" variant="quiet" (click)="imageFailure()">
+            {{ c().fail }}
+          </button>
+        </div>
+      }
+    }
+  </div>
+  @if (!compact()) {
+    <div class="demo-link">
+      <a [routerLink]="related()">{{ ui().next }} <span aria-hidden="true">→</span></a>
+    </div>
+  }
+</section>

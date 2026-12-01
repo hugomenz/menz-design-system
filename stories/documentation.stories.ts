@@ -15,6 +15,6 @@ export const Changelog: StoryObj = {
   render: (_args, context) => ({
     props: { c: docsCopy[storyLocale(context.globals)] },
     template:
-      '<h1>{{ c.releaseTitle }}</h1><p>{{ c.releaseNote }}</p><h2>{{ c.unreleased }}</h2><ul>@for(entry of c.updates; track entry){<li>{{ entry }}</li>}</ul><h2>{{ c.sourceVersion }} · 2026-11-28</h2><ul>@for(entry of c.baseline; track entry){<li>{{ entry }}</li>}</ul>',
+      '<h1>{{ c.releaseTitle }}</h1><p>{{ c.releaseNote }}</p><h2>{{ c.nextVersion }}</h2><ul>@for(entry of c.redesign; track entry){<li>{{ entry }}</li>}</ul><h2>{{ c.unreleased }}</h2><ul>@for(entry of c.updates; track entry){<li>{{ entry }}</li>}</ul><h2>{{ c.sourceVersion }} · 2026-11-28</h2><ul>@for(entry of c.baseline; track entry){<li>{{ entry }}</li>}</ul>',
   }),
 };

@@ -1,0 +1,135 @@
+<a class="skip-link" [href]="skipHref()">{{ c().skip }}</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" [routerLink]="sitePath('', context().locale)">
+      <span class="mark" aria-hidden="true">m<span>:</span></span>
+      <span>Menz UI</span>
+    </a>
+    <nav class="desktop-nav" [attr.aria-label]="c().navigation">
+      @for (item of sections(); track item.page) {
+        <a
+          [routerLink]="sitePath(item.page, context().locale)"
+          [class.active]="
+            context().page === item.page || (item.page === 'components' && isComponentPage())
+          "
+          [attr.aria-current]="context().page === item.page ? 'page' : null"
+          >{{ item.name }}</a
+        >
+      }
+    </nav>
+    <div class="preferences">
+      <details class="mobile-nav" #menu (keydown.escape)="menu.open = false; menuButton.focus()">
+        <summary #menuButton>{{ c().menu }}</summary>
+        <nav [attr.aria-label]="c().navigation">
+          @for (item of sections(); track item.page) {
+            <a
+              [routerLink]="sitePath(item.page, context().locale)"
+              [attr.aria-current]="context().page === item.page ? 'page' : null"
+              (click)="menu.open = false"
+              >{{ item.name }}</a
+            >
+          }
+        </nav>
+      </details>
+      <details
+        class="language-menu"
+        #languageMenu
+        (keydown.escape)="languageMenu.open = false; languageButton.focus()"
+      >
+        <summary
+          #languageButton
+          [attr.aria-label]="
+            context().locale.toUpperCase() +
+            ' · ' +
+            c().language +
+            ' · ' +
+            languageNames[context().locale]
+          "
+        >
+          <span aria-hidden="true">{{ context().locale }}</span>
+        </summary>
+        <nav [attr.aria-label]="c().language">
+          @for (lang of languages; track lang) {
+            <a
+              [routerLink]="sitePath(context().translated ? context().page : '', lang)"
+              [fragment]="context().translated ? fragment() : undefined"
+              [attr.lang]="lang"
+              [attr.hreflang]="lang"
+              [attr.aria-current]="
+                context().translated && lang === context().locale ? 'page' : null
+              "
+              (click)="languageMenu.open = false; languageButton.focus()"
+              >{{ languageNames[lang] }}</a
+            >
+          }
+        </nav>
+      </details>
+      <div class="theme-select">
+        <label class="visually-hidden" for="studio-theme">{{ c().theme }}</label>
+        <select
+          id="studio-theme"
+          [value]="theme()"
+          (change)="changeTheme($any($event.target).value)"
+        >
+          <option value="system">{{ c().system }}</option>
+          <option value="light">{{ c().light }}</option>
+          <option value="dark">{{ c().dark }}</option>
+        </select>
+      </div>
+      <a class="header-source" [href]="repository">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="site-layout">
+  <aside class="site-index">
+    <nav [attr.aria-label]="c().index">
+      <a
+        class="index-home"
+        [routerLink]="sitePath('', context().locale)"
+        [attr.aria-current]="context().page === '' ? 'page' : null"
+        >{{ c().home }}</a
+      >
+      <a
+        class="index-title"
+        [routerLink]="sitePath('foundations', context().locale)"
+        [attr.aria-current]="context().page === 'foundations' ? 'page' : null"
+        >{{ c().foundation }}</a
+      >
+      <a
+        [routerLink]="sitePath('components/button', context().locale)"
+        [attr.aria-current]="context().page === 'components/button' ? 'page' : null"
+        >{{ componentName('button', context().locale) }}</a
+      >
+      <a
+        [routerLink]="sitePath('components/badge', context().locale)"
+        [attr.aria-current]="context().page === 'components/badge' ? 'page' : null"
+        >{{ componentName('badge', context().locale) }}</a
+      >
+      <a
+        class="index-title"
+        [routerLink]="sitePath('components', context().locale)"
+        [attr.aria-current]="context().page === 'components' ? 'page' : null"
+        >{{ c().components }}</a
+      >
+      @for (item of componentNav(); track item.page) {
+        <a
+          [routerLink]="sitePath(item.page, context().locale)"
+          [attr.aria-current]="context().page === item.page ? 'page' : null"
+          >{{ item.name }}</a
+        >
+      }
+      <a class="index-external" [href]="storyLink(context().locale)">Storybook</a>
+    </nav>
+  </aside>
+  <div class="site-page">
+    <main id="main" tabindex="-1"><router-outlet /></main>
+    <footer class="site-footer">
+      <p>{{ c().aboutAuthor }} · MIT</p>
+      <nav [attr.aria-label]="c().footer">
+        <a [href]="repository">GitHub</a>
+        <a routerLink="/blog" hreflang="en">{{ c().journal }}</a>
+        <a routerLink="/about" hreflang="en">{{ c().about }}</a>
+      </nav>
+    </footer>
+  </div>
+</div>

@@ -26,29 +26,19 @@ import { RunState } from './contracts';
       .activity {
         font-size: 0.85rem;
         color: var(--mz-muted, #b7bdca);
-        padding: 0.7rem 0;
+        padding: 0.35rem 0;
       }
       .activity[data-state='error'] {
         color: var(--mz-danger, #ffb0b4);
       }
       .progress {
         display: inline-block;
-        width: 28px;
-        height: 3px;
+        width: 0.45rem;
+        height: 0.45rem;
         vertical-align: middle;
-        margin-left: 12px;
-        background: linear-gradient(90deg, var(--mz-accent, #c1ff80), var(--mz-secondary, #b7a5ff));
-        animation: progress 1s ease-in-out infinite alternate;
-      }
-      @keyframes progress {
-        to {
-          width: 52px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .progress {
-          animation: none;
-        }
+        margin-inline-start: 0.4rem;
+        border-radius: 50%;
+        background: var(--mz-accent, #c1ff80);
       }
     `,
   ],

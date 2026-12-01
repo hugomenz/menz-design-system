@@ -1,0 +1,96 @@
+@let item = entry();
+<div class="example-panel">
+  <div class="example-toolbar">
+    <label for="preview-option">{{ c().option }}</label>
+    <select #variants id="preview-option" [value]="option()" (change)="select(variants.value)">
+      @for (value of item.options; track value) {
+        <option [value]="value">{{ label(value) }}</option>
+      }
+    </select>
+  </div>
+  <div class="example-surface">
+    @switch (item.slug) {
+      @case ('chat') {
+        <mz-chat-message [locale]="locale()" [message]="message()" />
+      }
+      @case ('composer') {
+        <mz-prompt-composer
+          [locale]="locale()"
+          [busy]="option() === 'busy'"
+          [disabled]="option() === 'disabled'"
+          (submitted)="react('submitted(' + $event + ')', 'busy', 'mz-prompt-composer button')"
+          (cancelled)="react('cancelled()', 'ready', 'textarea')"
+        />
+      }
+      @case ('activity') {
+        <mz-activity
+          [locale]="locale()"
+          [state]="state(item)"
+          [error]="copy().error"
+          (retried)="react('retried()', 'idle')"
+        />
+      }
+      @case ('tool-approval') {
+        <mz-tool-approval
+          [locale]="locale()"
+          [actionId]="toolId"
+          [title]="copy().toolTitle"
+          [description]="copy().toolDescription"
+          [payload]="toolPayload"
+          [notice]="copy().toolNotice"
+          [state]="state(item)"
+          (decided)="decide($event)"
+        />
+      }
+      @case ('voice') {
+        <mz-voice-panel
+          [locale]="locale()"
+          [state]="state(item)"
+          [transcript]="option() === 'complete' ? copy().transcript : ''"
+          [startLabel]="copy().startVoice"
+          (started)="react('started()', 'listening', 'mz-voice-panel button')"
+          (stopped)="react('stopped()', 'complete', 'mz-voice-panel button')"
+        />
+      }
+      @case ('image') {
+        <mz-image-result
+          [locale]="locale()"
+          [state]="state(item)"
+          [src]="sampleImage"
+          [alt]="copy().imageAlt"
+          [caption]="copy().imageCaption"
+          (retried)="react('retried()', 'complete')"
+        />
+      }
+      @case ('sources') {
+        <mz-sources [locale]="locale()" [sources]="sources()" />
+        @if (option() === 'empty') {
+          <p class="example-feedback">{{ c().noSources }}</p>
+        }
+      }
+      @case ('button') {
+        <button
+          type="button"
+          mzButton
+          [variant]="buttonVariant()"
+          [disabled]="option() === 'disabled'"
+          (click)="react('click')"
+        >
+          {{ c().submit }}
+        </button>
+      }
+      @case ('badge') {
+        <mz-badge [tone]="state(item)">{{ c().badge }}</mz-badge>
+      }
+    }
+  </div>
+  @if (item.outputs.length) {
+    <p class="example-feedback" role="status">
+      @if (event()) {
+        {{ c().event }} <code>{{ event() }}</code>
+      } @else {
+        {{ c().waitEvent }}
+      }
+    </p>
+  }
+</div>

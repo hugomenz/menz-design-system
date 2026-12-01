@@ -14,6 +14,7 @@
     "build:storybook": "ng run studio:build-storybook --quiet",
     "build:docs": "npm run build && npm run build:storybook && node scripts/verify-docs.mjs",
     "typecheck:stories": "tsc --noEmit -p .storybook/tsconfig.json",
+    "test:studio": "node scripts/test-studio.mjs",
     "test:storybook": "node scripts/test-storybook.mjs"
   },
   "private": true,

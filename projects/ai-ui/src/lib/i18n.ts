@@ -14,11 +14,11 @@ const en = {
   retryResponse: 'Retry response',
   responseError: 'The response could not be completed.',
   run: {
-    idle: 'Ready when you are',
+    idle: 'Ready for a message',
     streaming: 'Generating',
     complete: 'Response complete',
     cancelled: 'Response stopped',
-    error: 'Something went wrong',
+    error: 'Response failed',
   },
   approvalLabel: 'Tool approval',
   review: 'Review action',
@@ -42,7 +42,7 @@ const en = {
   creatingImage: 'Creating image…',
   imageError: 'Image unavailable. Try again.',
   imageUnavailable: 'Image unavailable.',
-  imageIdle: 'Your next idea starts here.',
+  imageIdle: 'No image yet.',
   retryImage: 'Retry image',
 };
 export type AiUiMessages = typeof en;
@@ -94,7 +94,7 @@ export const AI_UI_MESSAGES: Readonly<Record<AiUiLocale, AiUiMessages>> = {
     creatingImage: 'Bild wird erstellt…',
     imageError: 'Bild nicht verfügbar. Erneut versuchen.',
     imageUnavailable: 'Bild nicht verfügbar.',
-    imageIdle: 'Hier beginnt deine nächste Idee.',
+    imageIdle: 'Noch kein Bild.',
     retryImage: 'Bild erneut versuchen',
   },
   es: {
@@ -143,7 +143,7 @@ export const AI_UI_MESSAGES: Readonly<Record<AiUiLocale, AiUiMessages>> = {
     creatingImage: 'Creando imagen…',
     imageError: 'Imagen no disponible. Inténtalo de nuevo.',
     imageUnavailable: 'Imagen no disponible.',
-    imageIdle: 'Tu próxima idea empieza aquí.',
+    imageIdle: 'Aún no hay imagen.',
     retryImage: 'Reintentar imagen',
   },
 };

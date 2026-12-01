@@ -52,7 +52,7 @@ const preview: Preview = {
       const rendered = story();
       return {
         ...rendered,
-        template: `<section class="mz-story" lang="${locale}"><header class="mz-story-header"><p>${c[0]} · Built and testable</p><small>${c[1]} · Mocked adapter</small><nav><a href="../docs/${locale}/" target="_top">${c[2]}</a><a href="../changelog/${locale}/" target="_top">${c[3]}</a></nav></header>${rendered.template}</section>`,
+        template: `<section class="mz-story" lang="${locale}"><header class="mz-story-header"><p>${c[0]}</p><small>${c[1]}</small><nav><a href="../docs/${locale}/" target="_top">${c[2]}</a><a href="../changelog/${locale}/" target="_top">${c[3]}</a></nav></header>${rendered.template}</section>`,
       };
     },
   ],

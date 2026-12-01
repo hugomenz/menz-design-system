@@ -1,0 +1,75 @@
+<header class="page-heading">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ changelog ? copy.releaseNote : copy.installText }}</p>
+</header>
+@if (changelog) {
+  <div class="reference-body">
+    <section class="content-section">
+      <h2>{{ c.newChanges }}</h2>
+      <ul>
+        @for (entry of copy.redesign; track entry) {
+          <li>{{ entry }}</li>
+        }
+      </ul>
+    </section>
+    <section class="content-section">
+      <h2>{{ copy.unreleased }}</h2>
+      <ul>
+        @for (entry of copy.updates; track entry) {
+          <li>{{ entry }}</li>
+        }
+      </ul>
+    </section>
+    <section class="content-section">
+      <h2>{{ copy.sourceVersion }}</h2>
+      <ul>
+        @for (entry of copy.baseline; track entry) {
+          <li>{{ entry }}</li>
+        }
+      </ul>
+    </section>
+    <a [href]="story">{{ c.storybook }}</a>
+  </div>
+} @else {
+  <nav class="section-nav" [attr.aria-label]="c.sections">
+    <a routerLink="." fragment="install">{{ copy.install }}</a>
+    <a routerLink="." fragment="integration">{{ copy.use }}</a>
+    <a routerLink="." fragment="responsibilities">{{ copy.boundaries }}</a>
+  </nav>
+  <div class="reference-body">
+    <section class="content-section" id="install" tabindex="-1">
+      <h2>{{ copy.install }}</h2>
+      <studio-snippet [code]="buildCode" [label]="c.buildCode" [locale]="locale" />
+      <p class="reference-link">{{ copy.tarballs }}</p>
+      <studio-snippet [code]="installCode" [label]="c.installCode" [locale]="locale" />
+    </section>
+    <section class="content-section" id="integration" tabindex="-1">
+      <h2>{{ copy.use }}</h2>
+      <p>{{ copy.useText }}</p>
+      <studio-snippet [code]="stylesCode" [label]="c.css" [locale]="locale" />
+      <studio-snippet [code]="useCode" [label]="c.example" [locale]="locale" />
+      <p class="reference-link">
+        <a [routerLink]="path('components/composer')"
+          ><code>MzPromptComposer</code> · {{ c.api }} <span aria-hidden="true">→</span></a
+        >
+      </p>
+    </section>
+    <section class="content-section" id="responsibilities" tabindex="-1">
+      <h2>{{ copy.boundaries }}</h2>
+      <ul>
+        @for (entry of copy.boundaryItems; track entry) {
+          <li>{{ entry }}</li>
+        }
+      </ul>
+    </section>
+    <section class="content-section" id="demo" tabindex="-1">
+      <h2>{{ c.playground }}</h2>
+      <p>{{ copy.stateText }}</p>
+      <div class="action-row">
+        <a mzButton [routerLink]="path('playground')">{{ c.openPlayground }}</a>
+        <a mzButton variant="secondary" [href]="story">{{ c.storybook }}</a>
+      </div>
+      <p class="reference-link">{{ copy.storyLanguageNote }}</p>
+    </section>
+  </div>
+}

@@ -48,13 +48,14 @@ import { ApprovalState, ToolDecision } from './contracts';
         display: flex;
         gap: 0.8rem;
         align-items: flex-start;
+        flex-wrap: wrap;
       }
       header > div {
-        flex: 1;
+        flex: 1 1 9rem;
       }
       .glyph {
         font-size: 1.6rem;
-        color: var(--mz-secondary, #b7a5ff);
+        color: var(--mz-muted, #b7bdca);
       }
       h3 {
         margin: 0;

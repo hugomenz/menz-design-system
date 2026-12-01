@@ -27,7 +27,7 @@ import { ImageState, safeImageUrl } from './contracts';
           (error)="loadFailed.set(true)"
         />
       } @else {
-        <div class="empty" [class.generating]="state() === 'generating'">
+        <div class="empty">
           <span aria-hidden="true">▧</span>
           <p role="status">
             {{
@@ -73,11 +73,10 @@ import { ImageState, safeImageUrl } from './contracts';
         display: grid;
         place-content: center;
         text-align: center;
-        background: radial-gradient(ellipse at 30% 0%, #7056a52a, transparent 70%);
       }
       .empty span {
         font-size: 3rem;
-        color: var(--mz-secondary, #b7a5ff);
+        color: var(--mz-muted, #b7bdca);
       }
       p {
         font-size: 0.9rem;
@@ -88,20 +87,6 @@ import { ImageState, safeImageUrl } from './contracts';
         color: var(--mz-muted, #b7bdca);
         line-height: 1.5;
         padding: 0.75rem 0;
-      }
-      .generating {
-        background-size: 200% 200%;
-        animation: shift 3s ease-in-out infinite alternate;
-      }
-      @keyframes shift {
-        to {
-          background-position: 100% 100%;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .generating {
-          animation: none;
-        }
       }
     `,
   ],

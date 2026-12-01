@@ -35,10 +35,7 @@ import { MzButton } from '@hugomenz/foundations';
   styles: [
     `
       form {
-        border: 1px solid var(--mz-line, #3b424f);
-        background: var(--mz-raised, #242832);
-        border-radius: var(--mz-radius, 16px);
-        padding: 1rem;
+        margin: 0;
       }
       label > span {
         display: block;
@@ -50,13 +47,19 @@ import { MzButton } from '@hugomenz/foundations';
         width: 100%;
         box-sizing: border-box;
         resize: vertical;
-        min-height: 65px;
+        min-height: 3.25rem;
         max-height: 220px;
-        background: transparent;
-        border: 0;
+        background: var(--mz-panel, #1a1d25);
+        border: 1px solid var(--mz-control-line, var(--mz-muted, #b7bdca));
+        padding: 0.5rem;
+        border-radius: calc(var(--mz-radius, 16px) / 2);
         color: var(--mz-text, #f3f4f6);
         font: inherit;
         line-height: 1.5;
+      }
+      textarea::placeholder {
+        color: var(--mz-muted, #b7bdca);
+        opacity: 1;
       }
       textarea:focus-visible {
         outline: 2px solid var(--mz-secondary, #b7a5ff);
@@ -66,7 +69,8 @@ import { MzButton } from '@hugomenz/foundations';
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
         margin-top: 0.5rem;
       }
       .footer > span {
