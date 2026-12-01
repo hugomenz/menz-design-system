@@ -165,7 +165,7 @@ export class Demo {
   finishVoice() {
     this.restoreFocusFrom('mz-voice-panel', '#deny-voice');
     this.voice.set('processing');
-    this.voiceTimer = setTimeout(() => this.voice.set('complete'), 650);
+    this.voiceTimer = setTimeout(() => this.voice.set('complete'), 1400);
   }
 
   setVoice(state: 'idle' | 'denied') {
@@ -187,7 +187,7 @@ export class Demo {
     this.restoreFocusFrom('mz-image-result, #generate-image', '#fail-image');
     clearTimeout(this.imageTimer);
     this.imageState.set('generating');
-    this.imageTimer = setTimeout(() => this.imageState.set('complete'), 900);
+    this.imageTimer = setTimeout(() => this.imageState.set('complete'), 2600);
   }
 
   imageFailure() {

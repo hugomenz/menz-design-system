@@ -124,10 +124,38 @@ try {
   await button('Voice').click();
   await button('Run voice demo').click();
   await text('Listening').waitFor();
+  const voiceBody = page.locator('mz-voice-panel .voice-body');
+  assert.equal(
+    await voiceBody.evaluate((element) => getComputedStyle(element).animationName),
+    'none',
+  );
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.notEqual(
+    await voiceBody.evaluate((element) => getComputedStyle(element).animationName),
+    'none',
+  );
   await button('Stop listening').click();
+  await text('Processing audio').waitFor();
+  const voiceProcessing = page.locator('mz-voice-panel .voice-ring-inner');
+  assert.notEqual(
+    await voiceProcessing.evaluate((element) => getComputedStyle(element).animationName),
+    'none',
+  );
   await text('Transcript ready').waitFor();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
 
   await button('Image').click();
+  await button('Run image demo').click();
+  await text('Creating image…').waitFor();
+  const renderScan = page.locator('mz-image-result .render-scan');
+  assert.equal(await renderScan.evaluate((element) => getComputedStyle(element).display), 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  assert.notEqual(
+    await renderScan.evaluate((element) => getComputedStyle(element).animationName),
+    'none',
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await renderScan.evaluate((element) => getComputedStyle(element).display), 'none');
   await button('Simulate error').click();
   await text('Image unavailable. Try again.').waitFor();
   await button('Retry image').click();
@@ -162,8 +190,8 @@ try {
   await button('Copy Angular template').click();
   await text('Copied to clipboard.').waitFor();
   assert.equal(
-    await page.evaluate(() => navigator.clipboard.readText()),
-    await sampleCode.textContent(),
+    (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n'),
+    (await sampleCode.textContent())?.replace(/\r\n/g, '\n'),
   );
 
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
