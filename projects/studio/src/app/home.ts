@@ -107,6 +107,14 @@ import { Seo } from './seo';
         </div>
         <span class="row-link">{{ c().aiLink }} ↗</span></a
       >
+      <a class="experiment-row" href="https://hugomenz.github.io/menz-elemental-motion/">
+        <div>
+          <span class="experiment-kind">Built and testable · {{ c().experimentKind }}</span>
+          <h3>Elemental Motion</h3>
+          <p>{{ c().experimentText }}</p>
+        </div>
+        <span>{{ c().experimentLink }} ↗</span>
+      </a>
     </section>
     <section class="engineering">
       <div>

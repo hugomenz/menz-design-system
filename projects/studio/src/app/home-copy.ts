@@ -36,6 +36,10 @@ export const homeCopy = {
     aiText:
       'Conversation, prompt composition, sources, tool approval, voice and image result components.',
     aiLink: 'Explore AI components',
+    experimentKind: 'Independent Angular POC',
+    experimentText:
+      'Seven motion styles for surfaces, buttons and loaders. Demo actions are simulated.',
+    experimentLink: 'Open the demo',
     engineering: 'Designed to be read. Built to be reused.',
     bio: 'An independent project by Hugo Martin, combining Angular frontend engineering with AI and automation interfaces.',
     reuse:
@@ -85,6 +89,10 @@ export const homeCopy = {
     ai: 'Intelligenz trifft Interaktion.',
     aiText: 'Komponenten für Gespräche, Eingabe, Quellen, Aktionsfreigabe, Sprache und Bilder.',
     aiLink: 'KI-Komponenten erkunden',
+    experimentKind: 'Eigenständiger Angular-POC',
+    experimentText:
+      'Sieben Bewegungsstile für Oberflächen, Buttons und Ladeanzeigen. Die Demo-Aktionen sind simuliert.',
+    experimentLink: 'Demo öffnen',
     engineering: 'Zum Verstehen entwickelt. Zum Wiederverwenden gebaut.',
     bio: 'Ein unabhängiges Projekt von Hugo Martin: Angular-Frontend-Entwicklung für KI- und Automatisierungsoberflächen.',
     reuse:
@@ -135,6 +143,10 @@ export const homeCopy = {
     aiText:
       'Componentes de conversación, entrada de mensajes, fuentes, aprobación, voz e imágenes.',
     aiLink: 'Explorar los componentes de IA',
+    experimentKind: 'POC independiente en Angular',
+    experimentText:
+      'Siete estilos de animación para superficies, botones e indicadores de carga. Las acciones de la demo son simuladas.',
+    experimentLink: 'Abrir la demo',
     engineering: 'Diseñado para entenderlo. Hecho para reutilizarlo.',
     bio: 'Un proyecto independiente de Hugo Martin que une desarrollo frontend Angular e interfaces de IA y automatización.',
     reuse:
