@@ -4,6 +4,8 @@ Independent Angular Design Systems and AI UI components by Hugo Martin. Original
 
 **Try the website:** [English](https://hugomenz.github.io/menz-design-system/), [Deutsch](https://hugomenz.github.io/menz-design-system/de/), [Español](https://hugomenz.github.io/menz-design-system/es/). Chat, approval, voice and image demos render directly in the landing page and documentation; no Storybook navigation or account is needed. Data and provider responses are simulated.
 
+**Related Angular POC:** [Elemental Motion](https://hugomenz.github.io/menz-elemental-motion/) explores seven motion styles for surfaces, buttons and loaders. It is **Built and testable** in a separate repository; demo actions are simulated.
+
 ## Packages
 
 | Package | Public surface | Status |

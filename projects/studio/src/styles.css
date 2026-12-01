@@ -288,6 +288,39 @@ main:focus {
   color: var(--mz-muted);
   white-space: nowrap;
 }
+.experiment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--mz-line);
+  border-bottom: 1px solid var(--mz-line);
+  text-decoration: none;
+}
+.experiment-kind {
+  color: var(--mz-muted);
+  font-size: 0.78rem;
+}
+.experiment-row h3 {
+  margin: 0.35rem 0;
+  font-size: 1.5rem;
+}
+.experiment-row p {
+  max-width: 580px;
+  margin: 0;
+  color: var(--mz-muted);
+  font-size: 0.92rem;
+}
+.experiment-row > span {
+  flex: none;
+  color: var(--mz-accent);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.experiment-row:hover h3 {
+  color: var(--mz-accent);
+}
 .package-art {
   aspect-ratio: 1.35;
   border-radius: var(--mz-radius);
@@ -702,6 +735,11 @@ input[type='range'] {
   }
 }
 @media (max-width: 760px) {
+  .experiment-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
   .hero {
     grid-template-columns: 1fr;
     padding: 3.2rem 0 4rem;
